@@ -1,0 +1,8 @@
+{
+ "id": "demo_owner",
+ "name": "Demo Owner",
+ "avatar": "DO",
+ "role": "admin",
+ "org_name": "Sample Bakery",
+ "org_slug": "sample-bakery"
+}

@@ -1,0 +1,402 @@
+{
+ "name": "Weekly supplier reorder and invoice check",
+ "unit": "Kitchen and purchasing",
+ "walkthrough": "Right, so this is how I do the weekly supplier order at the bakery, and then how I check the invoice when the delivery comes in. I'm the head baker, I do this every Monday after we close.\n\nFirst thing, I take the par sheet off the clipboard in the dry store and do a stock count. Flour, butter, sugar, eggs, yeast, and the packaging, so boxes and bags. I write the count next to each line on the par sheet. The par sheet says how much of each thing we want on the shelf at the start of the week.\n\nThen I work out the order quantities. For each line it's the par level minus what I counted, and then I round up to the supplier's pack size, because you can't order half a sack of flour, it comes in sixteen kilo sacks. Butter comes in cases of forty. I write the order quantity in the last column.\n\nThen I add it up and check the order total against the weekly budget, which is six hundred pounds. If it's under, I just carry on and place it. If it's over six hundred, I can't send it myself, the owner has to approve it first. So I message the owner with the total and the reason, usually it's because we've got a big wedding order or something, and I wait for a yes before I place anything. Sometimes she says take the packaging off and order it next week, so then I change the quantities and check the total again.\n\nOnce it's approved, or if it was under budget anyway, I place the order on the supplier portal. You log in, you go to quick order, you type in the product codes and quantities from the sheet, and you submit. The cutoff is Tuesday at ten in the morning for a Wednesday delivery. I print the order confirmation and clip it to the par sheet.\n\nWednesday morning the delivery comes. I check it against the delivery note before the driver goes. I count every line, I check the use-by dates on the butter and eggs, and I probe the chilled stuff with the thermometer. Anything chilled that's above five degrees, we refuse it, it goes back on the van, no arguments, that's a food safety rule. I sign the delivery note and write on it anything that's short or damaged.\n\nIf something's short or damaged, I raise a credit request with the supplier. I email their accounts team with the delivery note number, what was missing or broken, and a photo if it's damaged, and I ask for a credit note. Then I put a copy of that email in the folder so whoever matches the invoice knows a credit is coming.\n\nAlso, sometimes they substitute stuff, like they send a different brand of flour because ours is out. If that happens I don't just accept it, I check with the owner, because some of the recipes don't work with a different flour. If she says no, it goes back.\n\nThen the invoice. It usually arrives by email a day or two later. I match the invoice against the order confirmation and the signed delivery note, so I'm checking the quantities match what actually arrived, and the prices match the price list we agreed with them. If the quantities and prices all match, I carry on. If a price is different from the price list, I query it with the supplier before anything gets paid, I email their accounts team and I mark the invoice as on hold. I'm not sure how big a difference is worth querying, honestly, I query anything I notice, but the owner has never said what the tolerance is.\n\nWhen it all matches, I enter the invoice into the accounting software, attach the PDF, and mark it as approved for payment. That's the end of my bit.\n\nThe actual paying is not me. The bookkeeper does the payment run on Fridays, so once it's marked approved it goes to her and she pays it. And we never pay from a statement, only from a matched invoice.\n\nThings I'm not sure about. If the supplier portal is down or I miss the Tuesday cutoff, I don't really know what we're supposed to do, I've phoned them once and it worked but there's no proper process. And when I'm on holiday I don't know who's meant to do the count and the order, last time it just didn't happen and we ran out of butter. I also don't know how long to wait for a credit note before chasing it. And at Christmas the budget's obviously more than six hundred, but nobody's written down what it is.\n",
+ "graph": {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "name": "Weekly supplier reorder and invoice check",
+  "description": "The head baker counts stock against par levels each Monday, places the weekly supplier order within budget, checks the Wednesday delivery and matches the supplier invoice before it is approved for payment.",
+  "unit": "Kitchen and purchasing",
+  "steps": [
+   {
+    "id": "count_stock",
+    "order": 1,
+    "title": "Count stock against the par sheet",
+    "description": "Every Monday after close, take the par sheet from the dry store and count flour, butter, sugar, eggs, yeast and packaging. Write each count next to its line on the par sheet.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Par sheet"
+    ],
+    "outputs": [
+     "Stock count on the par sheet"
+    ],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [
+     "Par sheet"
+    ],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "calculate_order",
+    "order": 2,
+    "title": "Work out order quantities",
+    "description": "For each line, subtract the count from the par level and round up to the supplier's pack size (flour in 16 kg sacks, butter in cases of 40). Write the order quantity in the last column.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Stock count on the par sheet",
+     "Par levels",
+     "Supplier pack sizes"
+    ],
+    "outputs": [
+     "Order quantities"
+    ],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "check_budget",
+    "order": 3,
+    "title": "Check the order total against the weekly budget",
+    "description": "Add up the order total and compare it with the £600 weekly budget.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Order quantities"
+    ],
+    "outputs": [
+     "Order total"
+    ],
+    "decision_rules": [
+     {
+      "condition": "Order total is over the £600 weekly budget",
+      "then_step_id": "get_owner_approval",
+      "else_step_id": null
+     },
+     {
+      "condition": "Order total is within the weekly budget",
+      "then_step_id": "place_order",
+      "else_step_id": null
+     }
+    ],
+    "approver": null,
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "get_owner_approval",
+    "order": 4,
+    "title": "Get approval for an over-budget order",
+    "description": "Message the owner with the order total and the reason it is over budget. Wait for a yes before placing anything. If the owner asks to drop items, change the quantities and check the total again.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Order total",
+     "Reason for the overspend"
+    ],
+    "outputs": [
+     "Approval message"
+    ],
+    "decision_rules": [
+     {
+      "condition": "Owner asks to remove items from the order",
+      "then_step_id": "calculate_order",
+      "else_step_id": null
+     }
+    ],
+    "approver": "Owner",
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "place_order",
+    "order": 5,
+    "title": "Place the order on the supplier portal",
+    "description": "Log in to the supplier portal, open quick order, enter the product codes and quantities from the par sheet and submit before the Tuesday 10:00 cutoff for Wednesday delivery. Print the order confirmation and clip it to the par sheet.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Order quantities",
+     "Product codes"
+    ],
+    "outputs": [
+     "Order confirmation"
+    ],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [
+     "Supplier portal"
+    ],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "check_delivery",
+    "order": 6,
+    "title": "Check the delivery against the delivery note",
+    "description": "Before the driver leaves on Wednesday, count every line, check use-by dates on butter and eggs and probe chilled items with the thermometer. Sign the delivery note and write any shortages or damage on it.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Delivery note",
+     "Order confirmation"
+    ],
+    "outputs": [
+     "Signed delivery note"
+    ],
+    "decision_rules": [
+     {
+      "condition": "Items are short or damaged",
+      "then_step_id": "raise_credit_request",
+      "else_step_id": null
+     }
+    ],
+    "approver": null,
+    "tools_used": [
+     "Probe thermometer"
+    ],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "match_invoice",
+    "order": 7,
+    "title": "Match the invoice to the order and delivery note",
+    "description": "When the invoice arrives by email, check its quantities against the signed delivery note and its prices against the agreed price list.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Supplier invoice",
+     "Order confirmation",
+     "Signed delivery note",
+     "Agreed price list"
+    ],
+    "outputs": [],
+    "decision_rules": [
+     {
+      "condition": "A price differs from the agreed price list",
+      "then_step_id": "query_price",
+      "else_step_id": null
+     },
+     {
+      "condition": "Quantities and prices all match",
+      "then_step_id": "enter_invoice",
+      "else_step_id": null
+     }
+    ],
+    "approver": null,
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "enter_invoice",
+    "order": 8,
+    "title": "Enter the invoice and mark it approved for payment",
+    "description": "Enter the invoice into the accounting software, attach the PDF and mark it as approved for payment.",
+    "kind": "procedure",
+    "executor": "human",
+    "inputs": [
+     "Matched invoice"
+    ],
+    "outputs": [
+     "Invoice approved for payment"
+    ],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [
+     "Accounting software"
+    ],
+    "notes": null,
+    "terminal": true,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "raise_credit_request",
+    "order": 9,
+    "title": "Raise a credit request for short or damaged items",
+    "description": "Email the supplier's accounts team with the delivery note number, what was missing or broken and a photo of any damage, and ask for a credit note. File a copy of the email so whoever matches the invoice knows a credit is due.",
+    "kind": "exception",
+    "executor": "human",
+    "inputs": [
+     "Signed delivery note",
+     "Photos of damage"
+    ],
+    "outputs": [
+     "Credit request email"
+    ],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [
+     "Email"
+    ],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "check_substitution",
+    "order": 10,
+    "title": "Check substituted products before accepting them",
+    "description": "When the supplier substitutes a different product, such as another brand of flour, check with the owner before accepting it. If the owner declines, send it back.",
+    "kind": "exception",
+    "executor": "human",
+    "inputs": [],
+    "outputs": [],
+    "decision_rules": [],
+    "approver": "Owner",
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "query_price",
+    "order": 11,
+    "title": "Query a price difference with the supplier",
+    "description": "Email the supplier's accounts team about the price that differs from the price list and put the invoice on hold until it is resolved.",
+    "kind": "exception",
+    "executor": "human",
+    "inputs": [
+     "Supplier invoice",
+     "Agreed price list"
+    ],
+    "outputs": [
+     "Invoice on hold",
+     "Price query email"
+    ],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [
+     "Email",
+     "Accounting software"
+    ],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "refuse_warm_chilled",
+    "order": 12,
+    "title": "Refuse chilled goods above 5°C",
+    "description": "Chilled goods that probe above five degrees are refused at delivery and go back on the van. This is a food safety rule.",
+    "kind": "policy",
+    "executor": "human",
+    "inputs": [],
+    "outputs": [],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "pay_from_invoice_only",
+    "order": 13,
+    "title": "Pay only from a matched invoice",
+    "description": "Never pay a supplier from a statement. Only a matched invoice can be paid.",
+    "kind": "policy",
+    "executor": "human",
+    "inputs": [],
+    "outputs": [],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   },
+   {
+    "id": "payment_run",
+    "order": 14,
+    "title": "Bookkeeper pays approved invoices",
+    "description": "The bookkeeper pays invoices marked approved in the Friday payment run. Kitchen staff do not make supplier payments.",
+    "kind": "handoff",
+    "executor": "human",
+    "inputs": [],
+    "outputs": [],
+    "decision_rules": [],
+    "approver": null,
+    "tools_used": [],
+    "notes": null,
+    "terminal": false,
+    "assignees": [],
+    "adoption": null
+   }
+  ],
+  "gaps": [
+   {
+    "id": "gap_portal_down",
+    "step_id": "place_order",
+    "field": null,
+    "description": "No process for when the supplier portal is down or the Tuesday 10:00 cutoff is missed.",
+    "severity": "important",
+    "resolved": false,
+    "resolution": null
+   },
+   {
+    "id": "gap_holiday_cover",
+    "step_id": "count_stock",
+    "field": null,
+    "description": "Nobody is named to cover the stock count and order when the head baker is on holiday.",
+    "severity": "important",
+    "resolved": false,
+    "resolution": null
+   },
+   {
+    "id": "gap_price_tolerance",
+    "step_id": "match_invoice",
+    "field": null,
+    "description": "No agreed tolerance for how large a price difference must be before it is queried with the supplier.",
+    "severity": "critical",
+    "resolved": false,
+    "resolution": null
+   },
+   {
+    "id": "gap_credit_chase",
+    "step_id": "raise_credit_request",
+    "field": null,
+    "description": "No rule for how long to wait for a credit note before chasing the supplier.",
+    "severity": "minor",
+    "resolved": false,
+    "resolution": null
+   },
+   {
+    "id": "gap_seasonal_budget",
+    "step_id": "check_budget",
+    "field": null,
+    "description": "The higher budget for Christmas and other busy weeks is not written down.",
+    "severity": "minor",
+    "resolved": false,
+    "resolution": null
+   }
+  ],
+  "source_modality": "text",
+  "source_transcript": "Right, so this is how I do the weekly supplier order at the bakery, and then how I check the invoice when the delivery comes in. I'm the head baker, I do this every Monday after we close.\n\nFirst thing, I take the par sheet off the clipboard in the dry store and do a stock count. Flour, butter, sugar, eggs, yeast, and the packaging, so boxes and bags. I write the count next to each line on the par sheet. The par sheet says how much of each thing we want on the shelf at the start of the week.\n\nThen I work out the order quantities. For each line it's the par level minus what I counted, and then I round up to the supplier's pack size, because you can't order half a sack of flour, it comes in sixteen kilo sacks. Butter comes in cases of forty. I write the order quantity in the last column.\n\nThen I add it up and check the order total against the weekly budget, which is six hundred pounds. If it's under, I just carry on and place it. If it's over six hundred, I can't send it myself, the owner has to approve it first. So I message the owner with the total and the reason, usually it's because we've got a big wedding order or something, and I wait for a yes before I place anything. Sometimes she says take the packaging off and order it next week, so then I change the quantities and check the total again.\n\nOnce it's approved, or if it was under budget anyway, I place the order on the supplier portal. You log in, you go to quick order, you type in the product codes and quantities from the sheet, and you submit. The cutoff is Tuesday at ten in the morning for a Wednesday delivery. I print the order confirmation and clip it to the par sheet.\n\nWednesday morning the delivery comes. I check it against the delivery note before the driver goes. I count every line, I check the use-by dates on the butter and eggs, and I probe the chilled stuff with the thermometer. Anything chilled that's above five degrees, we refuse it, it goes back on the van, no arguments, that's a food safety rule. I sign the delivery note and write on it anything that's short or damaged.\n\nIf something's short or damaged, I raise a credit request with the supplier. I email their accounts team with the delivery note number, what was missing or broken, and a photo if it's damaged, and I ask for a credit note. Then I put a copy of that email in the folder so whoever matches the invoice knows a credit is coming.\n\nAlso, sometimes they substitute stuff, like they send a different brand of flour because ours is out. If that happens I don't just accept it, I check with the owner, because some of the recipes don't work with a different flour. If she says no, it goes back.\n\nThen the invoice. It usually arrives by email a day or two later. I match the invoice against the order confirmation and the signed delivery note, so I'm checking the quantities match what actually arrived, and the prices match the price list we agreed with them. If the quantities and prices all match, I carry on. If a price is different from the price list, I query it with the supplier before anything gets paid, I email their accounts team and I mark the invoice as on hold. I'm not sure how big a difference is worth querying, honestly, I query anything I notice, but the owner has never said what the tolerance is.\n\nWhen it all matches, I enter the invoice into the accounting software, attach the PDF, and mark it as approved for payment. That's the end of my bit.\n\nThe actual paying is not me. The bookkeeper does the payment run on Fridays, so once it's marked approved it goes to her and she pays it. And we never pay from a statement, only from a matched invoice.\n\nThings I'm not sure about. If the supplier portal is down or I miss the Tuesday cutoff, I don't really know what we're supposed to do, I've phoned them once and it worked but there's no proper process. And when I'm on holiday I don't know who's meant to do the count and the order, last time it just didn't happen and we ran out of butter. I also don't know how long to wait for a credit note before chasing it. And at Christmas the budget's obviously more than six hundred, but nobody's written down what it is.\n",
+  "created_at": "2026-11-28T00:00:00Z",
+  "updated_at": "2026-11-28T00:00:00Z"
+ },
+ "mermaid": "flowchart TD\n    n_count_stock[\"Step 1: Count stock against the par sheet\"]\n    n_calculate_order[\"Step 2: Work out order quantities\"]\n    n_check_budget[\"Step 3: Check the order total against the weekly budget\"]\n    n_get_owner_approval[\"Step 4: Get approval for an over-budget order\\nApprover: Owner\"]\n    n_place_order[\"Step 5: Place the order on the supplier portal\"]\n    n_check_delivery[\"Step 6: Check the delivery against the delivery note\"]\n    n_match_invoice[\"Step 7: Match the invoice to the order and delivery note\"]\n    n_enter_invoice([\"Step 8: Enter the invoice and mark it approved for payment\"])\n    subgraph kind_exceptions[\"Exceptions\"]\n        n_raise_credit_request{{\"Raise a credit request for short or damaged items\"}}:::exception\n        n_check_substitution{{\"Check substituted products before accepting them\\nApprover: Owner\"}}:::exception\n        n_query_price{{\"Query a price difference with the supplier\"}}:::exception\n    end\n    subgraph kind_policies[\"Policies\"]\n        n_refuse_warm_chilled[/\"Refuse chilled goods above 5°C\"/]:::policy\n        n_pay_from_invoice_only[/\"Pay only from a matched invoice\"/]:::policy\n    end\n    subgraph kind_handoffs[\"Handoffs\"]\n        n_payment_run[[\"Bookkeeper pays approved invoices\"]]:::handoff\n    end\n    n_check_budget -- \"Order total is over the £600 weekly budget\" --> n_get_owner_approval\n    n_check_budget -- \"Order total is within the weekly budget\" --> n_place_order\n    n_get_owner_approval -- \"Owner asks to remove items from the order\" --> n_calculate_order\n    n_check_delivery -- \"Items are short or damaged\" --> n_raise_credit_request\n    n_match_invoice -- \"A price differs from the agreed price list\" --> n_query_price\n    n_match_invoice -- \"Quantities and prices all match\" --> n_enter_invoice\n    n_count_stock -. implicit .-> n_calculate_order\n    n_calculate_order -. implicit .-> n_check_budget\n    n_get_owner_approval -. otherwise .-> n_place_order\n    n_place_order -. implicit .-> n_check_delivery\n    n_check_delivery -. otherwise .-> n_match_invoice\n    classDef exception fill:#ffffff,stroke:#1d1d1f99,stroke-dasharray:5 3,color:#1d1d1f;\n    classDef policy fill:#f0f0f2,stroke:#1d1d1f33,color:#1d1d1f;\n    classDef handoff fill:#ffffff,stroke:#1d1d1f,stroke-width:2px,color:#1d1d1f;\n",
+ "sop": "# Weekly supplier reorder and invoice check\n\n**Unit:** Kitchen and purchasing\n\n## Overview\n\nThis procedure covers the bakery's weekly ingredient and packaging order, from the Monday stock count to the point where the supplier invoice is approved for payment. It keeps the shelves at par levels, holds spending to the weekly budget and makes sure the bakery only pays for what actually arrived, at the agreed price.\n\nThe head baker starts it every Monday after close. The order goes in by the Tuesday 10:00 cutoff, the delivery arrives on Wednesday morning and the invoice follows by email a day or two later.\n\n## Roles\n\n- **Approver(s):** Owner\n- **Operator:** Head baker\n- **Other parties:** Bookkeeper (Friday payment run), supplier accounts team (credits and price queries)\n\n## Procedure\n\n### Step 1: Count stock against the par sheet\n\nTake the par sheet from the dry store after close on Monday. Count flour, butter, sugar, eggs, yeast and packaging, and write each count next to its line.\n\n**Required inputs:**\n- Par sheet\n\n**Produces:**\n- Stock count on the par sheet\n\n**Tools:** Par sheet\n\n### Step 2: Work out order quantities\n\nFor each line, subtract the count from the par level and round up to the supplier's pack size (flour in 16 kg sacks, butter in cases of 40). Write the order quantity in the last column.\n\n**Required inputs:**\n- Stock count on the par sheet\n- Par levels\n- Supplier pack sizes\n\n**Produces:**\n- Order quantities\n\n### Step 3: Check the order total against the weekly budget\n\nAdd up the order and compare the total with the £600 weekly budget.\n\n**Required inputs:**\n- Order quantities\n\n**Produces:**\n- Order total\n\nIf the order total is over the £600 weekly budget, go to Step 4. If the order total is within the weekly budget, go to Step 5.\n\n### Step 4: Get approval for an over-budget order\n\nMessage the owner with the order total and the reason it is over budget. Wait for a yes before placing anything.\n\n**Required inputs:**\n- Order total\n- Reason for the overspend\n\n**Produces:**\n- Approval message\n\n**Approver:** Owner\n\nIf the owner asks to remove items from the order, go to Step 2. Otherwise, continue.\n\n### Step 5: Place the order on the supplier portal\n\nLog in to the supplier portal, open quick order, enter the product codes and quantities from the par sheet and submit before the Tuesday 10:00 cutoff for Wednesday delivery. Print the order confirmation and clip it to the par sheet.\n\n**Required inputs:**\n- Order quantities\n- Product codes\n\n**Produces:**\n- Order confirmation\n\n**Tools:** Supplier portal\n\n### Step 6: Check the delivery against the delivery note\n\nBefore the driver leaves on Wednesday, count every line, check use-by dates on butter and eggs and probe chilled items with the thermometer. Sign the delivery note and write any shortages or damage on it.\n\n**Required inputs:**\n- Delivery note\n- Order confirmation\n\n**Produces:**\n- Signed delivery note\n\n**Tools:** Probe thermometer\n\nIf items are short or damaged, go to Exception: Raise a credit request for short or damaged items. Otherwise, continue.\n\n### Step 7: Match the invoice to the order and delivery note\n\nWhen the invoice arrives by email, check its quantities against the signed delivery note and its prices against the agreed price list.\n\n**Required inputs:**\n- Supplier invoice\n- Order confirmation\n- Signed delivery note\n- Agreed price list\n\nIf a price differs from the agreed price list, go to Exception: Query a price difference with the supplier. If quantities and prices all match, go to Step 8.\n\n### Step 8: Enter the invoice and mark it approved for payment\n\nEnter the invoice into the accounting software, attach the PDF and mark it as approved for payment. This ends the operator's part of the workflow.\n\n**Required inputs:**\n- Matched invoice\n\n**Produces:**\n- Invoice approved for payment\n\n**Tools:** Accounting software\n\n## Exceptions\n\n### Raise a credit request for short or damaged items\n\nWhen the delivery is short or anything arrives damaged, email the supplier's accounts team with the delivery note number, what was missing or broken and a photo of any damage, and ask for a credit note. File a copy of the email so whoever matches the invoice knows a credit is due.\n\n**Required inputs:**\n- Signed delivery note\n- Photos of damage\n\n**Produces:**\n- Credit request email\n\n**Tools:** Email\n\n### Check substituted products before accepting them\n\nWhen the supplier sends a substitute, such as another brand of flour, check with the owner before accepting it. If the owner declines, send it back.\n\n**Approver:** Owner\n\n### Query a price difference with the supplier\n\nWhen a price on the invoice differs from the price list, email the supplier's accounts team about it and put the invoice on hold until it is resolved.\n\n**Required inputs:**\n- Supplier invoice\n- Agreed price list\n\n**Produces:**\n- Invoice on hold\n- Price query email\n\n**Tools:** Email, Accounting software\n\n## Policies\n\n- **Refuse chilled goods above 5°C.** Chilled goods that probe above five degrees are refused at delivery and go back on the van, as a food safety rule.\n- **Pay only from a matched invoice.** Never pay a supplier from a statement.\n\n## Handoffs\n\n- **Bookkeeper pays approved invoices.** The bookkeeper pays invoices marked approved in the Friday payment run. Kitchen staff do not make supplier payments.\n\n## Path Summary\n\n- Within budget, complete delivery, invoice matches: Step 1 -> Step 2 -> Step 3 -> Step 5 -> Step 6 -> Step 7 -> Step 8\n- Over budget, approved as is: Step 1 -> Step 2 -> Step 3 -> Step 4 -> Step 5 -> Step 6 -> Step 7 -> Step 8\n- Over budget, owner trims the order: Step 1 -> Step 2 -> Step 3 -> Step 4 -> Step 2 -> Step 3, then as above\n- Short or damaged delivery: Step 1 -> ... -> Step 6 -> Exception: Raise a credit request, then Step 7 -> Step 8\n- Price differs from the price list: Step 1 -> ... -> Step 7 -> Exception: Query a price difference (invoice on hold)\n",
+ "note": "Synthetic example. The graph was built by hand and the SOP was written by hand to the renderer's layout, so neither is live model output.",
+ "llm_configured": false
+}

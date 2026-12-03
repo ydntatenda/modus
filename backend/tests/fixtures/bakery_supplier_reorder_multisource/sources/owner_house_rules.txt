@@ -1,0 +1,12 @@
+Supplier orders and invoices: house rules
+Written by the owner. Applies to every supplier order the kitchen places.
+
+Budget. The weekly ingredient and packaging budget is £600. Any order above that needs my approval by message before it is placed. Tell me the total and why it is over.
+
+Invoice matching. Every supplier invoice is matched before it is approved. Match it against the order confirmation and the signed delivery note. Quantities must agree with what was signed for at delivery. Unit prices must agree with the agreed price list in the purchasing folder. Query any line where the unit price is more than 2% or £5 above the price list, whichever is smaller. While a query is open, mark the invoice as on hold in the accounting software so it is not paid by mistake.
+
+Credits. Short or damaged items are claimed with a credit request to the supplier's accounts team, quoting the delivery note number.
+
+Payment. The bookkeeper pays approved invoices in the Friday payment run. Kitchen staff never make supplier payments. Never pay from a statement, only from a matched invoice.
+
+Food safety. Refuse chilled goods that probe above 5°C at delivery.

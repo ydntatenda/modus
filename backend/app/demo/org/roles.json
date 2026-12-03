@@ -1,0 +1,429 @@
+[
+  {
+    "member_id": "sample-ines",
+    "name": "Ines Calder",
+    "current_title": "Owner and manager",
+    "updated_title": "Owner and manager",
+    "summary": "You keep every decision about money, suppliers and recipes. The paperwork that feeds those decisions now arrives tidier and sooner.",
+    "keeps": [
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "get_owner_approval",
+        "title": "Get approval for an over-budget order",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "check_substitution",
+        "title": "Check substituted products before accepting them",
+        "note": null,
+        "hours_per_week": 0.0
+      }
+    ],
+    "reviews_ai_draft": [],
+    "hands_to_ai": [],
+    "new_tasks": [
+      "Agree, once, what each AI-drafted email must say and who checks it before it goes out",
+      "Look over the daily summary form each evening instead of reading long texts",
+      "Sit in on the first workshop so the team sees the owner backs the change"
+    ],
+    "skills_to_learn": [
+      "Writing a clear brief for a custom GPT",
+      "Spotting when an AI answer is guessing",
+      "Setting simple rules for what must be checked by a person"
+    ],
+    "training_plan": [
+      {
+        "week": 1,
+        "focus": "Brief an AI tool",
+        "activity": "Write the instructions for the confirmation email GPT with Priya, using three real past orders with names removed.",
+        "outcome": "A saved custom GPT the team agrees sounds like the bakery."
+      },
+      {
+        "week": 2,
+        "focus": "Decide the checks",
+        "activity": "List what a person must check on each AI draft (dates, allergies, amounts) and pin it by the till.",
+        "outcome": "A one-page check list everyone uses."
+      },
+      {
+        "week": 3,
+        "focus": "Read the numbers",
+        "activity": "Use the daily summary form for a week and note anything missing.",
+        "outcome": "A summary form that gives you what you need in under a minute."
+      }
+    ],
+    "what_changes_for_you": "You still approve over-budget orders, decide on substitutions and book couriers. What changes is what reaches you: a red flag on the order sheet instead of a phone call to add things up, and a short daily summary instead of a long text. Your new job is setting the rules for what the team checks before anything AI drafted goes out. The time figures are estimates to check against a real month.",
+    "hours_given_back": 0.0,
+    "generated_by": "sample",
+    "estimate_note": "Hours are estimates, not measurements. Each one is minutes per run times runs per week, with the assumptions written next to it. Check them against a real week."
+  },
+  {
+    "member_id": "sample-tomasz",
+    "name": "Tomasz Reid",
+    "current_title": "Head baker",
+    "updated_title": "Head baker and ordering lead",
+    "summary": "You keep the kitchen, the count, the delivery check and every food safety call. The sums, the typing and the routine emails are drafted for you to check.",
+    "keeps": [
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "count_stock",
+        "title": "Count stock against the par sheet",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "check_delivery",
+        "title": "Check the delivery against the delivery note",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "check_allergen_request",
+        "title": "Check nut free or gluten free requests with the head baker",
+        "note": null,
+        "hours_per_week": 0.0
+      }
+    ],
+    "reviews_ai_draft": [
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "place_order",
+        "title": "Place the order on the supplier portal",
+        "note": "Compare the pasted list with the order column before pressing submit.",
+        "hours_per_week": 0.17
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "match_invoice",
+        "title": "Match the invoice to the order and delivery note",
+        "note": "If the tool flags nothing on a large invoice, spot-check three lines anyway.",
+        "hours_per_week": 0.25
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "enter_invoice",
+        "title": "Enter the invoice and mark it approved for payment",
+        "note": "The head baker still checks the captured amounts and marks the invoice approved for payment.",
+        "hours_per_week": 0.08
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "raise_credit_request",
+        "title": "Raise a credit request for short or damaged items",
+        "note": "Read the draft, attach the photo and check the delivery note number before sending.",
+        "hours_per_week": 0.08
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "query_price",
+        "title": "Query a price difference with the supplier",
+        "note": "Check the agreed price on the price list before sending, and mark the invoice on hold yourself.",
+        "hours_per_week": 0.08
+      }
+    ],
+    "hands_to_ai": [
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "calculate_order",
+        "title": "Work out order quantities",
+        "note": "Glance down the order column for anything that looks wrong before placing the order.",
+        "hours_per_week": 0.33
+      },
+      {
+        "workflow_name": "Weekly supplier reorder and invoice check",
+        "step_id": "check_budget",
+        "title": "Check the order total against the weekly budget",
+        "note": "If the flag is red, ask the owner before placing the order, as now.",
+        "hours_per_week": 0.08
+      }
+    ],
+    "new_tasks": [
+      "Check the order quantities the par sheet works out before placing the order",
+      "Review the invoice differences the matching tool flags, and only those",
+      "Keep the pack sizes and price list in the par sheet up to date"
+    ],
+    "skills_to_learn": [
+      "Using a shared spreadsheet on the kitchen tablet",
+      "Pasting a list into a custom GPT and checking what comes back",
+      "Reading an AI comparison and deciding what to query"
+    ],
+    "training_plan": [
+      {
+        "week": 1,
+        "focus": "The par sheet",
+        "activity": "Move one Monday's count into the shared par sheet alongside the paper one and compare the order quantities.",
+        "outcome": "Trust that the sheet gives the same order as your own sums."
+      },
+      {
+        "week": 2,
+        "focus": "Your first prompt",
+        "activity": "With Priya, use the saved prompt to draft a credit request from last week's delivery note.",
+        "outcome": "A credit request you would happily send, written in two minutes."
+      },
+      {
+        "week": 3,
+        "focus": "Invoice matching",
+        "activity": "Run one real invoice through the matching GPT and check every line by hand as well.",
+        "outcome": "You know what it catches and what you still need to look at."
+      },
+      {
+        "week": 4,
+        "focus": "Make it yours",
+        "activity": "Change the prompts to use your own wording and save them on the kitchen tablet.",
+        "outcome": "Tools you use without help."
+      }
+    ],
+    "what_changes_for_you": "You keep counting stock, checking deliveries with the driver and every call about recipes and food safety. Instead of doing the order sums and typing product codes, you check what the par sheet and the order prompt produce. Invoice matching becomes reviewing a short list of differences. The hour or so a week this gives back, as an estimate, is time for the kitchen and for planning bakes with the owner.",
+    "hours_given_back": 1.07,
+    "generated_by": "sample",
+    "estimate_note": "Hours are estimates, not measurements. Each one is minutes per run times runs per week, with the assumptions written next to it. Check them against a real week."
+  },
+  {
+    "member_id": "sample-priya",
+    "name": "Priya Sethi",
+    "current_title": "Front-of-house lead",
+    "updated_title": "Front-of-house lead",
+    "summary": "You keep every customer conversation, payment and safety check. Confirmations, reminders and the daily summary are drafted or sent for you.",
+    "keeps": [
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "agree_design",
+        "title": "Agree the design and ask about allergies",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "take_deposit",
+        "title": "Take a 50% deposit to confirm the booking",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "hand_over",
+        "title": "Hand over the cake and take the balance",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "check_allergen_request",
+        "title": "Check nut free or gluten free requests with the head baker",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "count_left",
+        "title": "Count what is left and fill in the wastage sheet",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "bin_cream",
+        "title": "Bin anything with fresh cream",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "food_bank",
+        "title": "Bag bread and plain bakes for the food bank",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "cash_up",
+        "title": "Cash up and print the Z report",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "log_temps",
+        "title": "Record fridge and display temperatures",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "lock_up",
+        "title": "Clean down, lock up and set the alarm",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "note_discrepancy",
+        "title": "Note a till or card discrepancy for the owner",
+        "note": null,
+        "hours_per_week": 0.0
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "fridge_too_warm",
+        "title": "Move stock and tell the owner if a fridge is too warm",
+        "note": null,
+        "hours_per_week": 0.0
+      }
+    ],
+    "reviews_ai_draft": [
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "log_enquiry",
+        "title": "Log the enquiry in the cake order book",
+        "note": "Check the date and phone number against the email before writing them in the book.",
+        "hours_per_week": 0.4
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "check_date",
+        "title": "Check the date against lead times and kitchen capacity",
+        "note": "Ask the head baker before overriding a full day.",
+        "hours_per_week": 0.53
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "brief_kitchen",
+        "title": "Fill in the kitchen order sheet",
+        "note": "Read the printed sheet, especially allergies, before pinning it up.",
+        "hours_per_week": 0.4
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "send_confirmation",
+        "title": "Email the customer a confirmation",
+        "note": "Check the date, flavour, allergies and amounts against the order sheet before sending.",
+        "hours_per_week": 1.07
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "offer_alternative",
+        "title": "Offer the nearest date that works",
+        "note": "Offer the date yourself and explain why.",
+        "hours_per_week": 0.1
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "handle_change",
+        "title": "Handle a change after confirmation",
+        "note": "Check with the head baker before agreeing a change inside a week.",
+        "hours_per_week": 0.1
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "match_card",
+        "title": "Match card takings to the Z report",
+        "note": "Confirm the two totals on the slips yourself before signing off.",
+        "hours_per_week": 0.3
+      }
+    ],
+    "hands_to_ai": [
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "price_order",
+        "title": "Price the cake from the price list",
+        "note": "Check the total looks right, and still ask the owner about anything not on the list.",
+        "hours_per_week": 0.53
+      },
+      {
+        "workflow_name": "Custom cake order intake",
+        "step_id": "send_reminder",
+        "title": "Send a reminder two days before collection",
+        "note": "Spot-check the next day's reminders each morning.",
+        "hours_per_week": 0.67
+      },
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "send_summary",
+        "title": "Send the owner the day's numbers",
+        "note": "Read the summary before it sends.",
+        "hours_per_week": 1.2
+      }
+    ],
+    "new_tasks": [
+      "Check each AI-drafted confirmation against the order sheet before sending",
+      "Look at the next day's scheduled reminders each morning",
+      "Show the Saturday staff how to use the closing form"
+    ],
+    "skills_to_learn": [
+      "Building a custom GPT from the bakery's own emails",
+      "Checking a draft for the details that matter (dates, allergies, amounts)",
+      "Teaching a colleague a new tool"
+    ],
+    "training_plan": [
+      {
+        "week": 1,
+        "focus": "Confirmations",
+        "activity": "Build the confirmation GPT with the owner and use it for every order this week, checking each one.",
+        "outcome": "No more copying old emails."
+      },
+      {
+        "week": 2,
+        "focus": "Reminders",
+        "activity": "Set up scheduled reminders for the next fortnight's collections.",
+        "outcome": "Every collection gets a reminder, even on busy days."
+      },
+      {
+        "week": 3,
+        "focus": "Closing form",
+        "activity": "Use the closing form instead of the long text for a week.",
+        "outcome": "The owner gets the numbers, and you are not typing on the bus."
+      }
+    ],
+    "what_changes_for_you": "You keep taking orders, asking about allergies, taking deposits and handing over cakes, and you still do the count, the cash-up and the temperatures at close. What changes is the writing: confirmations are drafted from the order for you to check, reminders go out on schedule, and the daily text becomes a short form. That gives back roughly five hours a week, as an estimate, for customers at the counter and for the cake orders that need real care. You also become the person who shows others how the new tools work.",
+    "hours_given_back": 5.3,
+    "generated_by": "sample",
+    "estimate_note": "Hours are estimates, not measurements. Each one is minutes per run times runs per week, with the assumptions written next to it. Check them against a real week."
+  },
+  {
+    "member_id": "sample-rosa",
+    "name": "Rosa Lindqvist",
+    "current_title": "Bookkeeper (part time)",
+    "updated_title": "Bookkeeper (part time)",
+    "summary": "You keep the payment run and the accounts. Typing up the wastage sheets becomes checking rows read from photos.",
+    "keeps": [],
+    "reviews_ai_draft": [],
+    "hands_to_ai": [
+      {
+        "workflow_name": "End of day close and wastage log",
+        "step_id": "type_wastage",
+        "title": "Type the week's wastage sheets into the spreadsheet",
+        "note": "Check any row marked unclear against the paper sheet.",
+        "hours_per_week": 0.67
+      }
+    ],
+    "new_tasks": [
+      "Check the wastage rows the tool marks unclear against the photo",
+      "Review invoice capture results when the head baker attaches a PDF"
+    ],
+    "skills_to_learn": [
+      "Checking AI-read rows against a source",
+      "Setting up invoice capture rules in the accounting software"
+    ],
+    "training_plan": [
+      {
+        "week": 1,
+        "focus": "Wastage from photos",
+        "activity": "Read one week of wastage sheets from photos and compare with your usual typing.",
+        "outcome": "Confidence the rows are right, and a list of what it misreads."
+      },
+      {
+        "week": 2,
+        "focus": "Invoice capture",
+        "activity": "Turn on invoice capture for the main supplier and check the first four bills.",
+        "outcome": "Captured bills you only need to glance at."
+      }
+    ],
+    "what_changes_for_you": "You still do the Friday payment run, the monthly accounts and the VAT. The Monday typing of wastage sheets becomes checking rows that were read from photos, which is the main time saving, about forty minutes a week as an estimate. That time goes back into the accounts, where your judgement matters most.",
+    "hours_given_back": 0.67,
+    "generated_by": "sample",
+    "estimate_note": "Hours are estimates, not measurements. Each one is minutes per run times runs per week, with the assumptions written next to it. Check them against a real week."
+  }
+]

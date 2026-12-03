@@ -1,0 +1,156 @@
+{
+  "id": "bakery_supplier_reorder",
+  "description": "Synthetic demo fixture, not real ground truth. A head baker's narrated walkthrough of a neighbourhood bakery's weekly supplier reorder and invoice check: 8 procedure steps, 3 exceptions, 2 policies and 1 handoff, plus 5 gaps the operator states out loud. Written by hand for the public demo; see ../README.md for what it can and cannot tell you.",
+  "workflow_name": "Weekly supplier reorder and invoice check",
+  "unit": "Kitchen and purchasing",
+  "transcript_path": "transcript.txt",
+  "scoring": {
+    "step_count_band": [
+      9,
+      16
+    ],
+    "gap_recall_threshold": 0.8,
+    "terminal_threshold": 0.8,
+    "decision_rule_threshold": 0.8,
+    "expected_steps": [
+      {
+        "concept": "count_stock",
+        "keywords": [
+          "par sheet",
+          "count"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "calculate_order_quantities",
+        "keywords": [
+          "pack size"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "check_weekly_budget",
+        "keywords": [
+          "budget",
+          "total"
+        ],
+        "has_decision_rules": true,
+        "expected_min_branches": 2,
+        "terminal": false
+      },
+      {
+        "concept": "get_owner_approval",
+        "keywords": [
+          "message",
+          "owner"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "place_order_on_portal",
+        "keywords": [
+          "supplier portal",
+          "cutoff"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "check_delivery",
+        "keywords": [
+          "delivery note",
+          "use-by"
+        ],
+        "has_decision_rules": true,
+        "expected_min_branches": 1,
+        "terminal": false
+      },
+      {
+        "concept": "match_invoice",
+        "keywords": [
+          "match",
+          "invoice",
+          "price list"
+        ],
+        "has_decision_rules": true,
+        "expected_min_branches": 2,
+        "terminal": false
+      },
+      {
+        "concept": "enter_invoice_approved_for_payment",
+        "keywords": [
+          "accounting software",
+          "approved for payment"
+        ],
+        "terminal": true
+      },
+      {
+        "concept": "raise_credit_request",
+        "keywords": [
+          "credit note"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "query_price_difference",
+        "keywords": [
+          "query",
+          "on hold"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "bookkeeper_payment_run",
+        "keywords": [
+          "bookkeeper",
+          "Friday"
+        ],
+        "terminal": false
+      }
+    ],
+    "expected_gaps": [
+      {
+        "concept": "portal_down_or_missed_cutoff",
+        "keywords": [
+          "portal",
+          "cutoff",
+          "down"
+        ],
+        "severity": "important"
+      },
+      {
+        "concept": "holiday_cover",
+        "keywords": [
+          "holiday",
+          "cover"
+        ],
+        "severity": "important"
+      },
+      {
+        "concept": "price_tolerance_undefined",
+        "keywords": [
+          "price",
+          "tolerance",
+          "query"
+        ],
+        "severity": "critical"
+      },
+      {
+        "concept": "credit_note_chase_window",
+        "keywords": [
+          "credit note",
+          "chas",
+          "wait"
+        ],
+        "severity": "minor"
+      },
+      {
+        "concept": "seasonal_budget_undefined",
+        "keywords": [
+          "Christmas",
+          "budget"
+        ],
+        "severity": "minor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+Right, so this is how I do the weekly supplier order at the bakery, and then how I check the invoice when the delivery comes in. I'm the head baker, I do this every Monday after we close.
+
+First thing, I take the par sheet off the clipboard in the dry store and do a stock count. Flour, butter, sugar, eggs, yeast, and the packaging, so boxes and bags. I write the count next to each line on the par sheet. The par sheet says how much of each thing we want on the shelf at the start of the week.
+
+Then I work out the order quantities. For each line it's the par level minus what I counted, and then I round up to the supplier's pack size, because you can't order half a sack of flour, it comes in sixteen kilo sacks. Butter comes in cases of forty. I write the order quantity in the last column.
+
+Then I add it up and check the order total against the weekly budget, which is six hundred pounds. If it's under, I just carry on and place it. If it's over six hundred, I can't send it myself, the owner has to approve it first. So I message the owner with the total and the reason, usually it's because we've got a big wedding order or something, and I wait for a yes before I place anything. Sometimes she says take the packaging off and order it next week, so then I change the quantities and check the total again.
+
+Once it's approved, or if it was under budget anyway, I place the order on the supplier portal. You log in, you go to quick order, you type in the product codes and quantities from the sheet, and you submit. The cutoff is Tuesday at ten in the morning for a Wednesday delivery. I print the order confirmation and clip it to the par sheet.
+
+Wednesday morning the delivery comes. I check it against the delivery note before the driver goes. I count every line, I check the use-by dates on the butter and eggs, and I probe the chilled stuff with the thermometer. Anything chilled that's above five degrees, we refuse it, it goes back on the van, no arguments, that's a food safety rule. I sign the delivery note and write on it anything that's short or damaged.
+
+If something's short or damaged, I raise a credit request with the supplier. I email their accounts team with the delivery note number, what was missing or broken, and a photo if it's damaged, and I ask for a credit note. Then I put a copy of that email in the folder so whoever matches the invoice knows a credit is coming.
+
+Also, sometimes they substitute stuff, like they send a different brand of flour because ours is out. If that happens I don't just accept it, I check with the owner, because some of the recipes don't work with a different flour. If she says no, it goes back.
+
+Then the invoice. It usually arrives by email a day or two later. I match the invoice against the order confirmation and the signed delivery note, so I'm checking the quantities match what actually arrived, and the prices match the price list we agreed with them. If the quantities and prices all match, I carry on. If a price is different from the price list, I query it with the supplier before anything gets paid, I email their accounts team and I mark the invoice as on hold. I'm not sure how big a difference is worth querying, honestly, I query anything I notice, but the owner has never said what the tolerance is.
+
+When it all matches, I enter the invoice into the accounting software, attach the PDF, and mark it as approved for payment. That's the end of my bit.
+
+The actual paying is not me. The bookkeeper does the payment run on Fridays, so once it's marked approved it goes to her and she pays it. And we never pay from a statement, only from a matched invoice.
+
+Things I'm not sure about. If the supplier portal is down or I miss the Tuesday cutoff, I don't really know what we're supposed to do, I've phoned them once and it worked but there's no proper process. And when I'm on holiday I don't know who's meant to do the count and the order, last time it just didn't happen and we ran out of butter. I also don't know how long to wait for a credit note before chasing it. And at Christmas the budget's obviously more than six hundred, but nobody's written down what it is.

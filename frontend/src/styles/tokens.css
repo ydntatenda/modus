@@ -1,0 +1,100 @@
+/*
+ * Modus design tokens.
+ *
+ * Type: Geist for everything (400, 500 and 600), Geist Mono only for
+ * numbers in tables and durations. Both are self-hosted through Fontsource
+ * (SIL Open Font Licence), so nothing loads from a third party.
+ *
+ * Colour: one ink on a pale grey page, white cards with a hairline ring,
+ * and almost everything else in tints of the ink. Brand blue is kept for
+ * the logo accent, the "hand to AI" category, focus rings and links. Amber
+ * marks "AI assists". "Stays with a person" is neutral grey on purpose.
+ * Errors use one restrained red, and only for errors.
+ *
+ * Contrast: secondary text is the ink at 64% (not the 60% of the first
+ * mock), which keeps it above WCAG AA 4.5:1 on cards, on the page and on
+ * the subtle fill. The 40% tertiary ink is for icons, placeholders and
+ * disabled controls, never for text someone has to read. Amber text is
+ * darker than the amber bar for the same reason. In dark mode, link and
+ * badge text use a lighter tint of the blue; the logo keeps the brand blue.
+ *
+ * Dark mode follows the system until the user picks a theme. A small script
+ * in index.html sets data-theme on <html> before first paint, so there is
+ * no flash of the wrong theme. tailwind.config.js mirrors these names.
+ */
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Geist Sans", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --tracking-tight: -0.03em;
+
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #1d1d1fa3;
+  --ink-3: #1d1d1f66;
+  --on-ink: #f5f5f7;
+  --line: #1d1d1f14;
+  --line-strong: #1d1d1f26;
+  --fill: #1d1d1f0d;
+  --fill-strong: #1d1d1f17;
+
+  --blue: #2e4fff;
+  --blue-text: #2e4fff;
+  --blue-soft: #2e4fff14;
+  --amber: #9a5b00;
+  --amber-soft: #b86e0014;
+  --amber-bar: #e0a040;
+  --grey-bar: #d9d9de;
+
+  --danger: #b3261e;
+  --danger-soft: #b3261e12;
+
+  --focus: #2e4fff;
+  --ring: 0 0 0 1px var(--line);
+  --ring-strong: 0 0 0 1px var(--line-strong);
+  --lift: 0 12px 32px #1d1d1f14, 0 0 0 1px var(--line);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #141414;
+  --card: #1e1f24;
+  --ink: #f5f5f7;
+  --ink-2: #f5f5f7a3;
+  --ink-3: #f5f5f766;
+  --on-ink: #141414;
+  --line: #f5f5f714;
+  --line-strong: #f5f5f729;
+  --fill: #f5f5f70f;
+  --fill-strong: #f5f5f71a;
+
+  --blue-text: #8ea0ff;
+  --blue-soft: #2e4fff29;
+  --amber: #f0b45a;
+  --amber-soft: #e0a04024;
+  --amber-bar: #e0a040;
+  --grey-bar: #4a4b52;
+
+  --danger: #ff8a80;
+  --danger-soft: #ff8a801f;
+
+  --focus: #8ea0ff;
+  --lift: 0 12px 32px #00000066, 0 0 0 1px var(--line);
+}

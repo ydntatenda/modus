@@ -1,0 +1,138 @@
+[
+  {
+    "id": "sample-ines",
+    "source": "sample",
+    "redacted": true,
+    "profile": {
+      "name": "Ines Calder",
+      "role_title": "Owner and manager",
+      "summary": "Runs the bakery day to day, sets prices and budgets, and signs off spending. Came to baking from twelve years managing a café, so she knows the numbers as well as the counter.",
+      "responsibilities": [
+        "Approve orders over budget",
+        "Set prices and the weekly budget",
+        "Decide on supplier substitutions",
+        "Book courier deliveries",
+        "Review wastage with the head baker",
+        "Hire and train staff"
+      ],
+      "skills": [
+        "Pricing and budgeting",
+        "Supplier relationships",
+        "Staff training",
+        "Customer service"
+      ],
+      "tools": [
+        "Accounting software",
+        "Email",
+        "Spreadsheets",
+        "Card machine"
+      ],
+      "ai_comfort": "curious",
+      "ai_comfort_note": "Has used ChatGPT to rewrite the website menu and wants the team to try it on paperwork.",
+      "hours_per_week": 50
+    },
+    "consent_note": "Fictional person for the Modus demo. The CV-style profile is written by hand; no real person's data is used.",
+    "created_at": "2026-11-27T19:00:00-05:00"
+  },
+  {
+    "id": "sample-tomasz",
+    "source": "sample",
+    "redacted": true,
+    "profile": {
+      "name": "Tomasz Reid",
+      "role_title": "Head baker",
+      "summary": "Leads the kitchen, runs production and does the weekly supplier order and invoice check. Trained as a pastry chef and keeps the recipes and par levels.",
+      "responsibilities": [
+        "Run daily production",
+        "Count stock and place the weekly order",
+        "Check deliveries and food safety",
+        "Match supplier invoices",
+        "Advise on allergen requests",
+        "Plan bake quantities"
+      ],
+      "skills": [
+        "Bread and pastry",
+        "Food safety (level 3)",
+        "Stock control",
+        "Recipe costing"
+      ],
+      "tools": [
+        "Par sheet",
+        "Supplier portal",
+        "Accounting software",
+        "Probe thermometer"
+      ],
+      "ai_comfort": "new",
+      "ai_comfort_note": "Has not used AI tools and is wary of anything that touches the recipes.",
+      "hours_per_week": 45
+    },
+    "consent_note": "Fictional person for the Modus demo. The CV-style profile is written by hand; no real person's data is used.",
+    "created_at": "2026-11-27T19:00:00-05:00"
+  },
+  {
+    "id": "sample-priya",
+    "source": "sample",
+    "redacted": true,
+    "profile": {
+      "name": "Priya Sethi",
+      "role_title": "Front-of-house lead",
+      "summary": "Runs the counter, takes every custom cake order and closes the shop most days. Previously worked in events, so she is organised with customers and dates.",
+      "responsibilities": [
+        "Take custom cake orders",
+        "Run the counter",
+        "Close the shop and cash up",
+        "Keep the temperature log",
+        "Email customer confirmations"
+      ],
+      "skills": [
+        "Customer service",
+        "Order taking",
+        "Cash handling",
+        "Social media"
+      ],
+      "tools": [
+        "Till",
+        "Card machine",
+        "Email",
+        "Phone"
+      ],
+      "ai_comfort": "confident",
+      "ai_comfort_note": "Uses ChatGPT to write social media posts and is keen to use it for emails.",
+      "hours_per_week": 38
+    },
+    "consent_note": "Fictional person for the Modus demo. The CV-style profile is written by hand; no real person's data is used.",
+    "created_at": "2026-11-27T19:00:00-05:00"
+  },
+  {
+    "id": "sample-rosa",
+    "source": "sample",
+    "redacted": true,
+    "profile": {
+      "name": "Rosa Lindqvist",
+      "role_title": "Bookkeeper (part time)",
+      "summary": "Keeps the books one day a week: the Friday payment run, the wastage spreadsheet and the monthly accounts. Works for two other small businesses as well.",
+      "responsibilities": [
+        "Pay approved invoices on Fridays",
+        "Type up the wastage log",
+        "Monthly accounts",
+        "VAT returns"
+      ],
+      "skills": [
+        "Bookkeeping",
+        "Spreadsheets",
+        "Accounting software",
+        "VAT"
+      ],
+      "tools": [
+        "Accounting software",
+        "Spreadsheets",
+        "Online banking"
+      ],
+      "ai_comfort": "confident",
+      "ai_comfort_note": "Uses her accounting software's invoice capture with another client.",
+      "hours_per_week": 8
+    },
+    "consent_note": "Fictional person for the Modus demo. The CV-style profile is written by hand; no real person's data is used.",
+    "created_at": "2026-11-27T19:00:00-05:00"
+  }
+]

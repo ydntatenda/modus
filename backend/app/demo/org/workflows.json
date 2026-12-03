@@ -1,0 +1,1863 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "status": "approved",
+    "graph": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Weekly supplier reorder and invoice check",
+      "description": "The head baker counts stock against par levels each Monday, places the weekly supplier order within budget, checks the Wednesday delivery and matches the supplier invoice before it is approved for payment.",
+      "unit": "Kitchen and purchasing",
+      "steps": [
+        {
+          "id": "count_stock",
+          "order": 1,
+          "title": "Count stock against the par sheet",
+          "description": "Every Monday after close, take the par sheet from the dry store and count flour, butter, sugar, eggs, yeast and packaging. Write each count next to its line on the par sheet.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Par sheet"
+          ],
+          "outputs": [
+            "Stock count on the par sheet"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Par sheet"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Counting stock is hands-on work in the dry store, and the count is what everything after it trusts.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Runs once a week on Monday after close."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "I take the par sheet off the clipboard in the dry store and do a stock count",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "calculate_order",
+          "order": 2,
+          "title": "Work out order quantities",
+          "description": "For each line, subtract the count from the par level and round up to the supplier's pack size (flour in 16 kg sacks, butter in cases of 40). Write the order quantity in the last column.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Stock count on the par sheet",
+            "Par levels",
+            "Supplier pack sizes"
+          ],
+          "outputs": [
+            "Order quantities"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "hand_to_ai",
+            "rationale": "The rule is fixed: par minus count, rounded up to the pack size. A shared sheet can do the sums the moment the counts are typed in.",
+            "suggested_tool": "spreadsheet_automation",
+            "tool_note": "A shared par sheet with the pack sizes in it works out each order quantity from the count.",
+            "time_saved": {
+              "minutes_per_run": 20.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes about 25 lines worked out by hand in around 25 minutes today, leaving 5 minutes to type the counts."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": "Glance down the order column for anything that looks wrong before placing the order.",
+            "confidence": 0.85,
+            "evidence": "it's the par level minus what I counted, and then I round up to the supplier's pack size",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "check_budget",
+          "order": 3,
+          "title": "Check the order total against the weekly budget",
+          "description": "Add up the order total and compare it with the £600 weekly budget.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Order quantities"
+          ],
+          "outputs": [
+            "Order total"
+          ],
+          "decision_rules": [
+            {
+              "condition": "Order total is over the £600 weekly budget",
+              "then_step_id": "get_owner_approval",
+              "else_step_id": null
+            },
+            {
+              "condition": "Order total is within the weekly budget",
+              "then_step_id": "place_order",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "hand_to_ai",
+            "rationale": "Comparing a total with a fixed budget is a single formula once the order is in the sheet.",
+            "suggested_tool": "spreadsheet_automation",
+            "tool_note": "The same sheet totals the order and shows a red flag when it is over the weekly budget.",
+            "time_saved": {
+              "minutes_per_run": 5.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes adding up the order by hand takes about 5 minutes."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": "If the flag is red, ask the owner before placing the order, as now.",
+            "confidence": 0.8,
+            "evidence": "check the order total against the weekly budget, which is six hundred pounds",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "get_owner_approval",
+          "order": 4,
+          "title": "Get approval for an over-budget order",
+          "description": "Message the owner with the order total and the reason it is over budget. Wait for a yes before placing anything. If the owner asks to drop items, change the quantities and check the total again.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Order total",
+            "Reason for the overspend"
+          ],
+          "outputs": [
+            "Approval message"
+          ],
+          "decision_rules": [
+            {
+              "condition": "Owner asks to remove items from the order",
+              "then_step_id": "calculate_order",
+              "else_step_id": null
+            }
+          ],
+          "approver": "Owner",
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-ines"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "The owner's yes is the control on spending, and it often involves a trade-off only she can make.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 0.3,
+              "assumptions": "Assumes roughly one over-budget week in three."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "money_movement",
+              "judgement_call"
+            ],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "If it's over six hundred, I can't send it myself, the owner has to approve it first",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "place_order",
+          "order": 5,
+          "title": "Place the order on the supplier portal",
+          "description": "Log in to the supplier portal, open quick order, enter the product codes and quantities from the par sheet and submit before the Tuesday 10:00 cutoff for Wednesday delivery. Print the order confirmation and clip it to the par sheet.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Order quantities",
+            "Product codes"
+          ],
+          "outputs": [
+            "Order confirmation"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Supplier portal"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Typing product codes is slow and easy to get wrong, but the order still goes out under the head baker's login and judgement.",
+            "suggested_tool": "custom_gpt",
+            "tool_note": "A custom GPT turns the order column into the portal's quick-order list of codes and quantities, ready to paste.",
+            "time_saved": {
+              "minutes_per_run": 10.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes about 15 minutes typing codes today, down to 5 minutes pasting and checking."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "external_communication"
+            ],
+            "human_check": "Compare the pasted list with the order column before pressing submit.",
+            "confidence": 0.7,
+            "evidence": "you type in the product codes and quantities from the sheet",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "check_delivery",
+          "order": 6,
+          "title": "Check the delivery against the delivery note",
+          "description": "Before the driver leaves on Wednesday, count every line, check use-by dates on butter and eggs and probe chilled items with the thermometer. Sign the delivery note and write any shortages or damage on it.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Delivery note",
+            "Order confirmation"
+          ],
+          "outputs": [
+            "Signed delivery note"
+          ],
+          "decision_rules": [
+            {
+              "condition": "Items are short or damaged",
+              "then_step_id": "raise_credit_request",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [
+            "Probe thermometer"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Counting lines, checking dates and probing chilled goods with the driver present is physical, and it is a food safety check.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Runs once a week on Wednesday morning."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "food_safety"
+            ],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "I probe the chilled stuff with the thermometer",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "match_invoice",
+          "order": 7,
+          "title": "Match the invoice to the order and delivery note",
+          "description": "When the invoice arrives by email, check its quantities against the signed delivery note and its prices against the agreed price list.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Supplier invoice",
+            "Order confirmation",
+            "Signed delivery note",
+            "Agreed price list"
+          ],
+          "outputs": [],
+          "decision_rules": [
+            {
+              "condition": "A price differs from the agreed price list",
+              "then_step_id": "query_price",
+              "else_step_id": null
+            },
+            {
+              "condition": "Quantities and prices all match",
+              "then_step_id": "enter_invoice",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Lining up three documents line by line is where differences hide. AI can read the invoice PDF and flag every line that does not match, so the head baker only looks at the differences.",
+            "suggested_tool": "document_extraction",
+            "tool_note": "A custom GPT reads the invoice PDF, the order confirmation and the delivery note and lists any line where quantity or price differs.",
+            "time_saved": {
+              "minutes_per_run": 15.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes about 20 minutes matching by hand today, down to 5 minutes reviewing the flagged lines."
+            },
+            "effort": "medium",
+            "risk_flags": [
+              "money_movement"
+            ],
+            "human_check": "Check every flagged line yourself, and the totals, before anything is marked approved.",
+            "confidence": 0.8,
+            "evidence": "I match the invoice against the order confirmation and the signed delivery note",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "enter_invoice",
+          "order": 8,
+          "title": "Enter the invoice and mark it approved for payment",
+          "description": "Enter the invoice into the accounting software, attach the PDF and mark it as approved for payment.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Matched invoice"
+          ],
+          "outputs": [
+            "Invoice approved for payment"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Accounting software"
+          ],
+          "notes": null,
+          "terminal": true,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Many accounting packages can read the supplier and amounts from an attached invoice. A person still marks it approved for payment.",
+            "suggested_tool": "accounting_integration",
+            "tool_note": "Use the accounting software's invoice capture to fill in the bill from the PDF.",
+            "time_saved": {
+              "minutes_per_run": 5.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes about 8 minutes of typing today, down to 3 minutes checking the captured fields."
+            },
+            "effort": "medium",
+            "risk_flags": [
+              "payment_data",
+              "money_movement"
+            ],
+            "human_check": "The head baker still checks the captured amounts and marks the invoice approved for payment.",
+            "confidence": 0.75,
+            "evidence": "I enter the invoice into the accounting software, attach the PDF",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "raise_credit_request",
+          "order": 9,
+          "title": "Raise a credit request for short or damaged items",
+          "description": "Email the supplier's accounts team with the delivery note number, what was missing or broken and a photo of any damage, and ask for a credit note. File a copy of the email so whoever matches the invoice knows a credit is due.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [
+            "Signed delivery note",
+            "Photos of damage"
+          ],
+          "outputs": [
+            "Credit request email"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Email"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "The email always needs the same facts. A template or a short prompt drafts it from the delivery note, and the head baker adds the photo and sends it.",
+            "suggested_tool": "email_drafting",
+            "tool_note": "A saved prompt drafts the credit request from the delivery note number and the short or damaged lines.",
+            "time_saved": {
+              "minutes_per_run": 10.0,
+              "runs_per_week": 0.5,
+              "assumptions": "Assumes a short or damaged delivery about every other week, and about 15 minutes to write the email from scratch."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "external_communication"
+            ],
+            "human_check": "Read the draft, attach the photo and check the delivery note number before sending.",
+            "confidence": 0.85,
+            "evidence": "I email their accounts team with the delivery note number, what was missing or broken",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "check_substitution",
+          "order": 10,
+          "title": "Check substituted products before accepting them",
+          "description": "When the supplier substitutes a different product, such as another brand of flour, check with the owner before accepting it. If the owner declines, send it back.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": "Owner",
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-ines"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Whether a different flour works in a recipe is a baking judgement the owner makes.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 0.25,
+              "assumptions": "Assumes a substitution about once a month."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "judgement_call"
+            ],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "I check with the owner, because some of the recipes don't work with a different flour",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "query_price",
+          "order": 11,
+          "title": "Query a price difference with the supplier",
+          "description": "Email the supplier's accounts team about the price that differs from the price list and put the invoice on hold until it is resolved.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [
+            "Supplier invoice",
+            "Agreed price list"
+          ],
+          "outputs": [
+            "Invoice on hold",
+            "Price query email"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Email",
+            "Accounting software"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Once the mismatch is flagged, the query email is routine to draft. Deciding to hold the invoice stays with a person.",
+            "suggested_tool": "email_drafting",
+            "tool_note": "A saved prompt drafts the price query with the invoice line, the agreed price and the difference.",
+            "time_saved": {
+              "minutes_per_run": 10.0,
+              "runs_per_week": 0.5,
+              "assumptions": "Assumes a price difference about every other week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "external_communication",
+              "money_movement"
+            ],
+            "human_check": "Check the agreed price on the price list before sending, and mark the invoice on hold yourself.",
+            "confidence": 0.75,
+            "evidence": "I query it with the supplier before anything gets paid",
+            "source_label": "head baker walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "refuse_warm_chilled",
+          "order": 12,
+          "title": "Refuse chilled goods above 5°C",
+          "description": "Chilled goods that probe above five degrees are refused at delivery and go back on the van. This is a food safety rule.",
+          "kind": "policy",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [],
+          "adoption": null
+        },
+        {
+          "id": "pay_from_invoice_only",
+          "order": 13,
+          "title": "Pay only from a matched invoice",
+          "description": "Never pay a supplier from a statement. Only a matched invoice can be paid.",
+          "kind": "policy",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [],
+          "adoption": null
+        },
+        {
+          "id": "payment_run",
+          "order": 14,
+          "title": "Bookkeeper pays approved invoices",
+          "description": "The bookkeeper pays invoices marked approved in the Friday payment run. Kitchen staff do not make supplier payments.",
+          "kind": "handoff",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-rosa"
+          ],
+          "adoption": null
+        }
+      ],
+      "gaps": [
+        {
+          "id": "gap_portal_down",
+          "step_id": "place_order",
+          "field": null,
+          "description": "No process for when the supplier portal is down or the Tuesday 10:00 cutoff is missed.",
+          "severity": "important",
+          "resolved": false,
+          "resolution": null
+        },
+        {
+          "id": "gap_holiday_cover",
+          "step_id": "count_stock",
+          "field": null,
+          "description": "Nobody is named to cover the stock count and order when the head baker is on holiday.",
+          "severity": "important",
+          "resolved": false,
+          "resolution": null
+        },
+        {
+          "id": "gap_price_tolerance",
+          "step_id": "match_invoice",
+          "field": null,
+          "description": "No agreed tolerance for how large a price difference must be before it is queried with the supplier.",
+          "severity": "critical",
+          "resolved": false,
+          "resolution": null
+        },
+        {
+          "id": "gap_credit_chase",
+          "step_id": "raise_credit_request",
+          "field": null,
+          "description": "No rule for how long to wait for a credit note before chasing the supplier.",
+          "severity": "minor",
+          "resolved": false,
+          "resolution": null
+        },
+        {
+          "id": "gap_seasonal_budget",
+          "step_id": "check_budget",
+          "field": null,
+          "description": "The higher budget for Christmas and other busy weeks is not written down.",
+          "severity": "minor",
+          "resolved": false,
+          "resolution": null
+        }
+      ],
+      "source_modality": "text",
+      "source_transcript": "Right, so this is how I do the weekly supplier order at the bakery, and then how I check the invoice when the delivery comes in. I'm the head baker, I do this every Monday after we close.\n\nFirst thing, I take the par sheet off the clipboard in the dry store and do a stock count. Flour, butter, sugar, eggs, yeast, and the packaging, so boxes and bags. I write the count next to each line on the par sheet. The par sheet says how much of each thing we want on the shelf at the start of the week.\n\nThen I work out the order quantities. For each line it's the par level minus what I counted, and then I round up to the supplier's pack size, because you can't order half a sack of flour, it comes in sixteen kilo sacks. Butter comes in cases of forty. I write the order quantity in the last column.\n\nThen I add it up and check the order total against the weekly budget, which is six hundred pounds. If it's under, I just carry on and place it. If it's over six hundred, I can't send it myself, the owner has to approve it first. So I message the owner with the total and the reason, usually it's because we've got a big wedding order or something, and I wait for a yes before I place anything. Sometimes she says take the packaging off and order it next week, so then I change the quantities and check the total again.\n\nOnce it's approved, or if it was under budget anyway, I place the order on the supplier portal. You log in, you go to quick order, you type in the product codes and quantities from the sheet, and you submit. The cutoff is Tuesday at ten in the morning for a Wednesday delivery. I print the order confirmation and clip it to the par sheet.\n\nWednesday morning the delivery comes. I check it against the delivery note before the driver goes. I count every line, I check the use-by dates on the butter and eggs, and I probe the chilled stuff with the thermometer. Anything chilled that's above five degrees, we refuse it, it goes back on the van, no arguments, that's a food safety rule. I sign the delivery note and write on it anything that's short or damaged.\n\nIf something's short or damaged, I raise a credit request with the supplier. I email their accounts team with the delivery note number, what was missing or broken, and a photo if it's damaged, and I ask for a credit note. Then I put a copy of that email in the folder so whoever matches the invoice knows a credit is coming.\n\nAlso, sometimes they substitute stuff, like they send a different brand of flour because ours is out. If that happens I don't just accept it, I check with the owner, because some of the recipes don't work with a different flour. If she says no, it goes back.\n\nThen the invoice. It usually arrives by email a day or two later. I match the invoice against the order confirmation and the signed delivery note, so I'm checking the quantities match what actually arrived, and the prices match the price list we agreed with them. If the quantities and prices all match, I carry on. If a price is different from the price list, I query it with the supplier before anything gets paid, I email their accounts team and I mark the invoice as on hold. I'm not sure how big a difference is worth querying, honestly, I query anything I notice, but the owner has never said what the tolerance is.\n\nWhen it all matches, I enter the invoice into the accounting software, attach the PDF, and mark it as approved for payment. That's the end of my bit.\n\nThe actual paying is not me. The bookkeeper does the payment run on Fridays, so once it's marked approved it goes to her and she pays it. And we never pay from a statement, only from a matched invoice.\n\nThings I'm not sure about. If the supplier portal is down or I miss the Tuesday cutoff, I don't really know what we're supposed to do, I've phoned them once and it worked but there's no proper process. And when I'm on holiday I don't know who's meant to do the count and the order, last time it just didn't happen and we ran out of butter. I also don't know how long to wait for a credit note before chasing it. And at Christmas the budget's obviously more than six hundred, but nobody's written down what it is.\n",
+      "created_at": "2026-11-28T00:00:00Z",
+      "updated_at": "2026-11-28T00:00:00Z"
+    },
+    "sources": [
+      {
+        "label": "head baker walkthrough",
+        "modality": "text",
+        "excerpt": "Right, so this is how I do the weekly supplier order at the bakery..."
+      }
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "status": "approved",
+    "graph": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Custom cake order intake",
+      "description": "Front of house takes a custom cake order from first enquiry to collection: checks the date against lead times and kitchen capacity, agrees the design and allergens, prices it, takes a deposit, briefs the kitchen and keeps the customer informed.",
+      "unit": "Front of house",
+      "steps": [
+        {
+          "id": "log_enquiry",
+          "order": 1,
+          "title": "Log the enquiry in the cake order book",
+          "description": "Whether the customer phones, emails or comes to the counter, write their name, the date they want and a callback number in the cake order book straight away.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Customer enquiry"
+          ],
+          "outputs": [
+            "Entry in the cake order book"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Cake order book",
+            "Email"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Email enquiries can be read and summarised into the order book format, so nothing is missed; phone and counter enquiries still need a person.",
+            "suggested_tool": "email_drafting",
+            "tool_note": "A custom GPT turns an emailed enquiry into the order book fields and a list of questions still to ask.",
+            "time_saved": {
+              "minutes_per_run": 3.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about eight enquiries a week, half by email, saving about 6 minutes on each emailed one."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "customer_data"
+            ],
+            "human_check": "Check the date and phone number against the email before writing them in the book.",
+            "confidence": 0.7,
+            "evidence": "I write it in the cake order book straight away with their name, the date they want it and a number to call them back",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "check_date",
+          "order": 2,
+          "title": "Check the date against lead times and kitchen capacity",
+          "description": "Check the date gives at least three days for a standard cake and two weeks for a tiered wedding cake, and that the production calendar has fewer than six custom cakes that day.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Requested date",
+            "Production calendar"
+          ],
+          "outputs": [
+            "Date confirmed or alternative offered"
+          ],
+          "decision_rules": [
+            {
+              "condition": "The date is too soon or the day already has six custom cakes",
+              "then_step_id": "offer_alternative",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [
+            "Production calendar"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "The lead-time rule is mechanical, but the calendar on the wall is not shared. A shared calendar or sheet with the daily count would answer it at the counter.",
+            "suggested_tool": "scheduling",
+            "tool_note": "A shared production calendar that counts custom cakes per day and shows the earliest free date for each cake type.",
+            "time_saved": {
+              "minutes_per_run": 4.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about five minutes walking to the kitchen calendar for each enquiry today."
+            },
+            "effort": "medium",
+            "risk_flags": [],
+            "human_check": "Ask the head baker before overriding a full day.",
+            "confidence": 0.65,
+            "evidence": "Most weeks the limit is six custom cakes a day",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "agree_design",
+          "order": 3,
+          "title": "Agree the design and ask about allergies",
+          "description": "Agree size, sponge, filling, decoration and any writing. Always ask about allergies, even if the customer does not mention them, and record the answer on the order sheet.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Customer's ideas"
+          ],
+          "outputs": [
+            "Design and allergy notes"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Kitchen order sheet"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "This is the conversation with the customer, and asking about allergies every time is a safety habit that should stay with a person.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about eight orders a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "food_safety",
+              "customer_data"
+            ],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "I always ask about allergies, every single time, even if they don't mention it",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "price_order",
+          "order": 4,
+          "title": "Price the cake from the price list",
+          "description": "Start from the base price for the size and add tiers, fresh flowers and sugar figures from the price list. Write the total on the order sheet. Ask the owner what to charge for anything unusual.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Design notes",
+            "Price list"
+          ],
+          "outputs": [
+            "Price on the order sheet"
+          ],
+          "decision_rules": [],
+          "approver": "Owner (unusual requests)",
+          "tools_used": [
+            "Price list",
+            "Calculator"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "hand_to_ai",
+            "rationale": "A price list with add-ons is a lookup and a sum. A small sheet or custom GPT with the price list does it the same way every time.",
+            "suggested_tool": "spreadsheet_automation",
+            "tool_note": "A price calculator sheet: pick the size and tick the add-ons, and it gives the total and the 50% deposit.",
+            "time_saved": {
+              "minutes_per_run": 4.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about five minutes on the calculator per order today."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": "Check the total looks right, and still ask the owner about anything not on the list.",
+            "confidence": 0.8,
+            "evidence": "Base price by size, then add-ons for tiers, fresh flowers, sugar figures",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "take_deposit",
+          "order": 5,
+          "title": "Take a 50% deposit to confirm the booking",
+          "description": "Take half the price on the card machine, or send a payment link if the customer is not in the shop. The date is not held until the deposit is paid.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Price"
+          ],
+          "outputs": [
+            "Deposit paid"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Card machine",
+            "Payment link"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Taking payment stays with a person. AI has no part in moving money here.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about eight deposits a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "payment_data",
+              "money_movement"
+            ],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "We take a fifty per cent deposit to confirm, on the card machine or by a payment link",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "brief_kitchen",
+          "order": 6,
+          "title": "Fill in the kitchen order sheet",
+          "description": "Fill in the carbon copy order sheet, pin the top copy on the production board for the day before collection, and keep the bottom copy in the book.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Design and allergy notes",
+            "Price",
+            "Deposit"
+          ],
+          "outputs": [
+            "Order sheet on the production board"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Kitchen order sheet"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "The sheet repeats details already written in the book. Filling it from the same record saves copying, but the paper copy on the board is what the kitchen works from.",
+            "suggested_tool": "form_or_checklist",
+            "tool_note": "A simple order form that prints the kitchen sheet and saves the record, so details are written once.",
+            "time_saved": {
+              "minutes_per_run": 3.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about five minutes copying details by hand per order."
+            },
+            "effort": "medium",
+            "risk_flags": [
+              "customer_data"
+            ],
+            "human_check": "Read the printed sheet, especially allergies, before pinning it up.",
+            "confidence": 0.6,
+            "evidence": "I fill in the kitchen order sheet, the carbon copy one",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "send_confirmation",
+          "order": 7,
+          "title": "Email the customer a confirmation",
+          "description": "Email the date, collection time, what was ordered, the price, the deposit paid and the balance due.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Order sheet"
+          ],
+          "outputs": [
+            "Confirmation email"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Email"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Copying the last email and editing it is where the wrong flavour slipped through. A prompt that drafts the email from the order sheet fields removes the copying.",
+            "suggested_tool": "email_drafting",
+            "tool_note": "A custom GPT drafts the confirmation from the order details using the bakery's own wording.",
+            "time_saved": {
+              "minutes_per_run": 8.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about ten minutes per confirmation today, down to two minutes checking the draft."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "customer_data",
+              "external_communication"
+            ],
+            "human_check": "Check the date, flavour, allergies and amounts against the order sheet before sending.",
+            "confidence": 0.85,
+            "evidence": "I usually copy the last one I sent and change the details, which is where mistakes creep in",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "send_reminder",
+          "order": 8,
+          "title": "Send a reminder two days before collection",
+          "description": "Two days before collection, text or email the customer with the collection time and the balance due.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Order book"
+          ],
+          "outputs": [
+            "Reminder sent"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Email",
+            "Text message"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "hand_to_ai",
+            "rationale": "A reminder from a template on a fixed date is the kind of step that gets missed when the shop is busy. Scheduled reminders send it every time.",
+            "suggested_tool": "scheduling",
+            "tool_note": "Scheduled reminder emails or texts, set when the order is confirmed, using a fixed template.",
+            "time_saved": {
+              "minutes_per_run": 5.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about five minutes per reminder, and that reminders are sometimes missed today."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "customer_data",
+              "external_communication"
+            ],
+            "human_check": "Spot-check the next day's reminders each morning.",
+            "confidence": 0.75,
+            "evidence": "Two days before collection I send a reminder, by text or email, with the balance and the collection time",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "hand_over",
+          "order": 9,
+          "title": "Hand over the cake and take the balance",
+          "description": "At collection, check the cake against the order sheet with the customer, take the balance and have them sign the bottom copy.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Cake",
+            "Order sheet"
+          ],
+          "outputs": [
+            "Balance paid",
+            "Signed copy"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Card machine"
+          ],
+          "notes": null,
+          "terminal": true,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Handing over a cake and checking it with the customer is a face-to-face moment that stays human.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 8.0,
+              "assumptions": "Assumes about eight collections a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "payment_data",
+              "money_movement"
+            ],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "I check the cake against the order sheet with them, take the balance",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "offer_alternative",
+          "order": 10,
+          "title": "Offer the nearest date that works",
+          "description": "When the date is too soon or the day is full, offer the nearest date that works. If the customer does not want it, decline politely.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Alternative date or polite decline"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "With a shared calendar the nearest free date is a lookup; the conversation stays with front of house.",
+            "suggested_tool": "scheduling",
+            "tool_note": "The shared production calendar shows the next free date for the cake type.",
+            "time_saved": {
+              "minutes_per_run": 3.0,
+              "runs_per_week": 2.0,
+              "assumptions": "Assumes about two full or too-soon requests a week."
+            },
+            "effort": "medium",
+            "risk_flags": [],
+            "human_check": "Offer the date yourself and explain why.",
+            "confidence": 0.6,
+            "evidence": "If the day's full or it's too soon, I offer them the nearest date that works",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "check_allergen_request",
+          "order": 11,
+          "title": "Check nut free or gluten free requests with the head baker",
+          "description": "When a customer asks for nut free or gluten free, do not promise anything at the counter. Check with the head baker first, because the kitchen cannot guarantee nut free and gluten free needs a separate bake.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Yes or no from the head baker"
+          ],
+          "decision_rules": [],
+          "approver": "Head baker",
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya",
+            "sample-tomasz"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Allergen promises carry real risk to a customer and depend on how the kitchen is set up. A person decides, every time.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 2.0,
+              "assumptions": "Assumes about two allergen requests a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "food_safety",
+              "legal_or_compliance"
+            ],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "we can't guarantee nut free with how the kitchen is set up",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "handle_change",
+          "order": 12,
+          "title": "Handle a change after confirmation",
+          "description": "Accept changes up to a week before collection. Closer than that, check with the head baker first, because the sponges may already be baked and frozen.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Updated order sheet and confirmation"
+          ],
+          "decision_rules": [],
+          "approver": "Head baker (inside a week)",
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "Once the change is agreed, the updated confirmation can be drafted the same way as the first one.",
+            "suggested_tool": "email_drafting",
+            "tool_note": "The confirmation prompt drafts the updated email from the changed order.",
+            "time_saved": {
+              "minutes_per_run": 6.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes about one change a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "customer_data",
+              "external_communication"
+            ],
+            "human_check": "Check with the head baker before agreeing a change inside a week.",
+            "confidence": 0.7,
+            "evidence": "I can change it up to a week before without a fuss",
+            "source_label": "front of house walkthrough",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "minimum_notice",
+          "order": 13,
+          "title": "Standard cakes need three days and tiered wedding cakes two weeks",
+          "description": "Do not take a standard custom cake with less than three days' notice, or a tiered wedding cake with less than two weeks.",
+          "kind": "policy",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [],
+          "adoption": null
+        },
+        {
+          "id": "deposit_terms",
+          "order": 14,
+          "title": "Deposits are not refundable inside seven days",
+          "description": "The deposit is not refundable within seven days of the collection date, as stated on the website.",
+          "kind": "policy",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [],
+          "adoption": null
+        },
+        {
+          "id": "courier_delivery",
+          "order": 15,
+          "title": "Deliveries over five miles go to the courier",
+          "description": "Deliveries more than five miles away are booked with the courier by the owner.",
+          "kind": "handoff",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-ines"
+          ],
+          "adoption": null
+        }
+      ],
+      "gaps": [
+        {
+          "id": "gap_unusual_price",
+          "step_id": "price_order",
+          "field": null,
+          "description": "No guide for pricing unusual requests when the owner is not available.",
+          "severity": "minor",
+          "resolved": false,
+          "resolution": null
+        },
+        {
+          "id": "gap_missed_reminder",
+          "step_id": "send_reminder",
+          "field": null,
+          "description": "Nobody owns the reminder on busy days, so it is sometimes missed.",
+          "severity": "important",
+          "resolved": false,
+          "resolution": null
+        }
+      ],
+      "source_modality": "text",
+      "source_transcript": "=== Source: front of house walkthrough (text, operator) ===\nI'm front of house, and I take all the custom cake orders, so birthdays, weddings, that kind of thing. We get maybe eight a week, more in June.\n\nEnquiries come in three ways: someone rings, someone emails through the website form, or they come up to the counter. Whichever way, I write it in the cake order book straight away with their name, the date they want it and a number to call them back.\n\nFirst thing I check is the date. We need at least three days for a normal cake and two weeks for a tiered wedding cake, and I look at the production calendar on the wall in the kitchen to see if the head baker already has too much on that day. Most weeks the limit is six custom cakes a day. If the day's full or it's too soon, I offer them the nearest date that works, and if they don't want that, we say no politely.\n\nThen we agree the design. Size, sponge, filling, the decoration, any writing on top. I always ask about allergies, every single time, even if they don't mention it. If they want it nut free or gluten free I don't promise anything at the counter, I check with the head baker first, because we can't guarantee nut free with how the kitchen is set up, and gluten free means a separate bake.\n\nPricing is off the price list. Base price by size, then add-ons for tiers, fresh flowers, sugar figures. I add it up on the calculator and write the total on the order sheet. For anything unusual I ask the owner what to charge.\n\nWe take a fifty per cent deposit to confirm, on the card machine or by a payment link if they're not in the shop. No deposit, no booking, the date isn't held.\n\nOnce the deposit's in I fill in the kitchen order sheet, the carbon copy one, and pin the top copy on the production board for the day before collection. The bottom copy stays in the book.\n\nThen I email the customer a confirmation. I usually copy the last one I sent and change the details, which is where mistakes creep in, I've sent the wrong flavour once. It has the date, the collection time, what they've ordered, the price, the deposit paid and the balance.\n\nTwo days before collection I send a reminder, by text or email, with the balance and the collection time. Honestly this one gets missed when we're busy.\n\nIf they want to change something after it's confirmed, I can change it up to a week before without a fuss. After that I have to check with the head baker, because the sponges might already be baked and frozen.\n\nOn the day they collect, I check the cake against the order sheet with them, take the balance, and they sign the bottom copy.\n\nDeliveries more than five miles away aren't us, they go to the courier and the owner books it.\n\nAnd the deposit isn't refundable inside seven days of the date, that's on the website.\n\n=== Source: customer email thread (email) ===\nSubject: Birthday cake for Saturday 14th\nFrom: Sample Customer\nTo: Sample Bakery Orders\nDate: Mon, 02 Nov 2026 09:15:00 +0000\n\nHi, I'd like to order a cake for my daughter's 7th birthday on Saturday 14th. Chocolate sponge, about 20 people, with a unicorn on top if you can. One of her friends has a nut allergy, is that OK? What would it cost?\n\n---\n\nSubject: Re: Birthday cake for Saturday 14th\nFrom: Sample Bakery Orders\nTo: Sample Customer\n\nThanks for getting in touch. Saturday 14th is free. A 10 inch chocolate cake serves about 20 and is on the price list, and a sugar unicorn is an add-on. On the nut allergy, I'll check with our head baker and come back to you today, as we can't promise a nut free kitchen. To hold the date we take a 50% deposit, and I can send a payment link.\n\n=== Source: photo of the order sheet (image) ===\nPhoto of the kitchen order sheet (carbon copy form), transcribed:\nCUSTOM CAKE ORDER\nCustomer name: [blank]   Phone: [blank]\nCollection date: [blank]   Time: [blank]\nSize / tiers: [blank]   Sponge: [blank]   Filling: [blank]\nDecoration and writing: [blank]\nALLERGIES ASKED? Y / N   Allergies: [blank]\nPrice: [blank]   Deposit paid: [blank]   Balance due: [blank]\nTaken by: [blank]\nFooter: Top copy to production board. Bottom copy stays in the book.",
+      "created_at": "2026-11-27T19:00:00-05:00",
+      "updated_at": "2026-11-27T19:00:00-05:00"
+    },
+    "sources": [
+      {
+        "label": "front of house walkthrough",
+        "modality": "text",
+        "excerpt": "I'm front of house, and I take all the custom cake orders, so birthdays, weddings, that kind of thing. We get maybe eight a week, more in June.\n\nEnquiries come ..."
+      },
+      {
+        "label": "customer email thread",
+        "modality": "email",
+        "excerpt": "Birthday cake for Saturday 14th, with a nut allergy question"
+      },
+      {
+        "label": "photo of the order sheet",
+        "modality": "image",
+        "excerpt": "Carbon copy kitchen order form with an allergies asked box"
+      }
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "status": "approved",
+    "graph": {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "End of day close and wastage log",
+      "description": "At closing, front of house counts what is left, records wastage, sends surplus to the food bank, cashes up and reconciles card takings, logs fridge temperatures, locks up and sends the owner the day's numbers.",
+      "unit": "Front of house",
+      "steps": [
+        {
+          "id": "count_left",
+          "order": 1,
+          "title": "Count what is left and fill in the wastage sheet",
+          "description": "From quarter to five, go along every shelf, count what is left line by line and write it on the paper wastage sheet.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Wastage sheet for the day"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Wastage sheet"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Counting the shelves is hands-on. Typing it up is the slow part, which the next step handles.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Runs six days a week."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": null,
+            "confidence": 0.85,
+            "evidence": "I go along every shelf and count what's left, line by line, and write it on the wastage sheet",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "bin_cream",
+          "order": 2,
+          "title": "Bin anything with fresh cream",
+          "description": "Put cream cakes, eclairs and anything else with fresh cream in the bin.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Cream items binned"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "A food safety rule applied by hand at the shelf.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Runs six days a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "food_safety"
+            ],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "Cream cakes, eclairs, anything with fresh cream, that goes in the bin",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "food_bank",
+          "order": 3,
+          "title": "Bag bread and plain bakes for the food bank",
+          "description": "Put the bread and plain bakes in the food bank crate before the half five collection.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Food bank crate ready"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Physical work with a fixed collection time.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Runs six days a week."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "The bread and the plain bakes go in the crate for the food bank",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "cash_up",
+          "order": 4,
+          "title": "Cash up and print the Z report",
+          "description": "Count the float back to £150, count the rest of the cash, and print the Z report from the till.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Till"
+          ],
+          "outputs": [
+            "Z report",
+            "Cash count"
+          ],
+          "decision_rules": [
+            {
+              "condition": "The cash is out by more than £5 after a recount",
+              "then_step_id": "note_discrepancy",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [
+            "Till"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Handling cash stays with a person.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Runs six days a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "money_movement"
+            ],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "Count the float back to a hundred and fifty pounds",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "match_card",
+          "order": 5,
+          "title": "Match card takings to the Z report",
+          "description": "Run the card machine end of day and check its total matches the card line on the Z report.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Card machine slip",
+            "Z report"
+          ],
+          "outputs": [
+            "Card total checked"
+          ],
+          "decision_rules": [
+            {
+              "condition": "The card total does not match the Z report",
+              "then_step_id": "note_discrepancy",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [
+            "Card machine"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "ai_assists",
+            "rationale": "A two-number comparison, but it is checking money. A phone photo of both slips read by AI can do the comparison and fill the totals into the daily summary, with a person confirming.",
+            "suggested_tool": "document_extraction",
+            "tool_note": "Snap the card slip and the Z report; a custom GPT reads both totals and says whether they match.",
+            "time_saved": {
+              "minutes_per_run": 3.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Assumes about five minutes comparing and writing the totals down by hand."
+            },
+            "effort": "medium",
+            "risk_flags": [
+              "payment_data"
+            ],
+            "human_check": "Confirm the two totals on the slips yourself before signing off.",
+            "confidence": 0.6,
+            "evidence": "The total on the card machine slip should match the card line on the Z report",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "log_temps",
+          "order": 6,
+          "title": "Record fridge and display temperatures",
+          "description": "Write the temperature of both fridges and the display on the log on the fridge door.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Temperature log entry"
+          ],
+          "decision_rules": [
+            {
+              "condition": "A fridge or the display is over 5°C",
+              "then_step_id": "fridge_too_warm",
+              "else_step_id": null
+            }
+          ],
+          "approver": null,
+          "tools_used": [
+            "Temperature log"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "A food safety record a person reads off the thermometer and signs.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Runs six days a week."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "food_safety",
+              "legal_or_compliance"
+            ],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "Temperatures next, both fridges and the display, written on the temperature log",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "lock_up",
+          "order": 7,
+          "title": "Clean down, lock up and set the alarm",
+          "description": "Clean down, mop, lock the back door and set the alarm.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Physical work and building security.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Runs six days a week."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "Then clean down, mop, lock the back door, set the alarm",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "send_summary",
+          "order": 8,
+          "title": "Send the owner the day's numbers",
+          "description": "Text the owner the takings, cash and card totals, wastage and anything unusual.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Z report",
+            "Card total",
+            "Wastage sheet"
+          ],
+          "outputs": [
+            "Daily summary to the owner"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Text message"
+          ],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "hand_to_ai",
+            "rationale": "The summary is the same shape every day and built from numbers already on paper. A form on the phone fills it in and a model writes the message, so nobody types a long text on the bus.",
+            "suggested_tool": "form_or_checklist",
+            "tool_note": "A short closing form on the phone collects the totals, wastage and notes and sends the owner a tidy summary.",
+            "time_saved": {
+              "minutes_per_run": 12.0,
+              "runs_per_week": 6.0,
+              "assumptions": "Assumes about fifteen minutes typing the text today, down to three minutes filling the form."
+            },
+            "effort": "low",
+            "risk_flags": [],
+            "human_check": "Read the summary before it sends.",
+            "confidence": 0.8,
+            "evidence": "I text the owner the takings, the cash and card totals, the wastage, and anything odd",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "note_discrepancy",
+          "order": 10,
+          "title": "Note a till or card discrepancy for the owner",
+          "description": "When the cash is still out by more than £5 after a recount, or the card total does not match, write it on the Z report and leave a note for the owner. Do not try to fix it.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Note for the owner"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "A discrepancy needs a person's honest note, and the owner looks into it.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 0.5,
+              "assumptions": "Assumes about one discrepancy every two weeks."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "money_movement"
+            ],
+            "human_check": null,
+            "confidence": 0.9,
+            "evidence": "I write it on the Z report and leave a note for the owner",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "fridge_too_warm",
+          "order": 11,
+          "title": "Move stock and tell the owner if a fridge is too warm",
+          "description": "If a fridge or the display is over 5°C, move the stock to the other fridge and tell the owner straight away.",
+          "kind": "exception",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [
+            "Stock moved",
+            "Owner told"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-priya"
+          ],
+          "adoption": {
+            "category": "keep_human",
+            "rationale": "Food safety, acted on immediately by a person.",
+            "suggested_tool": "none",
+            "tool_note": null,
+            "time_saved": {
+              "minutes_per_run": 0.0,
+              "runs_per_week": 0.2,
+              "assumptions": "Assumes this happens rarely."
+            },
+            "effort": "low",
+            "risk_flags": [
+              "food_safety"
+            ],
+            "human_check": null,
+            "confidence": 0.95,
+            "evidence": "If anything's over five degrees I tell the owner straight away",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "type_wastage",
+          "order": 9,
+          "title": "Type the week's wastage sheets into the spreadsheet",
+          "description": "On Monday, the bookkeeper types the week's paper wastage sheets into the wastage spreadsheet.",
+          "kind": "procedure",
+          "executor": "human",
+          "inputs": [
+            "Paper wastage sheets"
+          ],
+          "outputs": [
+            "Wastage spreadsheet"
+          ],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [
+            "Spreadsheet"
+          ],
+          "notes": null,
+          "terminal": true,
+          "assignees": [
+            "sample-rosa"
+          ],
+          "adoption": {
+            "category": "hand_to_ai",
+            "rationale": "Typing up handwritten sheets is slow and the handwriting is hard to read. Photos of each day's sheet can be read into the spreadsheet rows, with a person checking anything flagged as unclear.",
+            "suggested_tool": "document_extraction",
+            "tool_note": "Photograph each day's sheet; a custom GPT reads it into rows for the wastage spreadsheet and marks anything it cannot read.",
+            "time_saved": {
+              "minutes_per_run": 40.0,
+              "runs_per_week": 1.0,
+              "assumptions": "Assumes about an hour on Mondays typing six sheets today, down to twenty minutes checking."
+            },
+            "effort": "medium",
+            "risk_flags": [],
+            "human_check": "Check any row marked unclear against the paper sheet.",
+            "confidence": 0.75,
+            "evidence": "on Monday someone types it into the spreadsheet, which takes ages and the handwriting's not always great",
+            "source_label": "closing voice memo",
+            "evidence_verified": true,
+            "assessed_by": "sample"
+          }
+        },
+        {
+          "id": "cream_never_next_day",
+          "order": 12,
+          "title": "Fresh cream items are never sold the next day",
+          "description": "Anything with fresh cream left at close is binned, never sold the next day.",
+          "kind": "policy",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [],
+          "adoption": null
+        },
+        {
+          "id": "weekly_bake_review",
+          "order": 13,
+          "title": "Owner and head baker review wastage weekly",
+          "description": "Every Monday the owner and the head baker look at the week's wastage and change the bake quantities.",
+          "kind": "handoff",
+          "executor": "human",
+          "inputs": [],
+          "outputs": [],
+          "decision_rules": [],
+          "approver": null,
+          "tools_used": [],
+          "notes": null,
+          "terminal": false,
+          "assignees": [
+            "sample-ines",
+            "sample-tomasz"
+          ],
+          "adoption": null
+        }
+      ],
+      "gaps": [
+        {
+          "id": "gap_cover_close",
+          "step_id": null,
+          "field": null,
+          "description": "No named cover for closing on days front of house is off.",
+          "severity": "important",
+          "resolved": false,
+          "resolution": null
+        }
+      ],
+      "source_modality": "voice",
+      "source_transcript": "=== Source: photo of the close-down checklist (image) ===\nPhoto of the laminated close-down checklist by the till, transcribed:\nCLOSING UP\n1. Count what's left on every shelf and write it on the wastage sheet\n2. Anything with fresh cream goes in the bin, never sold next day\n3. Bag the bread and plain bakes for the food bank crate\n4. Cash up, print the Z report\n5. Card machine end of day, total should match the Z report card line\n6. Fridge and display temps on the temperature log\n7. Clean down, mop, lock the back door, alarm\n8. Text Ines the numbers\nOrder shown: count, cream to bin, food bank, cash up, card total, temps, clean and lock, text owner\n\n=== Source: closing voice memo (voice, operator) ===\nVoice memo, transcribed. So this is closing, I do it most days, Tuesday to Sunday. We shut at five, I start the count at about quarter to.\n\nI go along every shelf and count what's left, line by line, and write it on the wastage sheet. That's the paper sheet, and then on Monday someone types it into the spreadsheet, which takes ages and the handwriting's not always great.\n\nCream cakes, eclairs, anything with fresh cream, that goes in the bin, it's never sold the next day. The bread and the plain bakes go in the crate for the food bank, they collect it at half five.\n\nThen I cash up. Count the float back to a hundred and fifty pounds, count the rest, print the Z report from the till. If the cash is out by more than five pounds I count it again, and if it's still out I write it on the Z report and leave a note for the owner. I don't try to fix it.\n\nThen the card machine end of day. The total on the card machine slip should match the card line on the Z report. If it doesn't, same thing, I note it.\n\nTemperatures next, both fridges and the display, written on the temperature log on the fridge door. If anything's over five degrees I tell the owner straight away and move the stock to the other fridge.\n\nThen clean down, mop, lock the back door, set the alarm.\n\nLast thing, I text the owner the takings, the cash and card totals, the wastage, and anything odd. It's a long text, I'm usually typing it on the bus.\n\nThe owner looks at the wastage every Monday with the head baker and they change the bake quantities for the week.\n\n=== Source: wastage log export (spreadsheet) ===\nSheet: Wastage log (week 44)\nDate | Item | Left at close | Binned | Food bank\nTue | White sourdough | 4 | 0 | 4\nTue | Cream eclair | 6 | 6 | 0\nTue | Croissant | 9 | 0 | 9\nWed | White sourdough | 2 | 0 | 2\nWed | Cream eclair | 3 | 3 | 0\n[18 more rows not shown]",
+      "created_at": "2026-11-27T19:00:00-05:00",
+      "updated_at": "2026-11-27T19:00:00-05:00"
+    },
+    "sources": [
+      {
+        "label": "photo of the close-down checklist",
+        "modality": "image",
+        "excerpt": "Laminated eight-point closing list by the till"
+      },
+      {
+        "label": "closing voice memo",
+        "modality": "voice",
+        "excerpt": "Voice memo, transcribed. So this is closing, I do it most days, Tuesday to Sunday. We shut at five, I start the count at about quarter to.\n\nI go along every she..."
+      },
+      {
+        "label": "wastage log export",
+        "modality": "spreadsheet",
+        "excerpt": "Week 44 wastage log: item, left at close, binned, food bank"
+      }
+    ]
+  }
+]

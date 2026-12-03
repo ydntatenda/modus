@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Faster, safer cake order emails",
+    "audience": "Front of house, the owner, and anyone who covers the counter",
+    "objectives": [
+      "Draft a cake order confirmation with a custom GPT from a real order sheet",
+      "Check a draft for the details that matter: date, flavour, allergies and amounts",
+      "Set up a reminder that sends two days before collection"
+    ],
+    "agenda": [
+      {
+        "minutes": 10,
+        "title": "What stays human",
+        "activity": "Walk through the cake order workflow on the adoption map. Agree that allergy questions, payments and the handover stay with a person."
+      },
+      {
+        "minutes": 15,
+        "title": "Brief the GPT",
+        "activity": "Build the confirmation GPT together from three past confirmations with customer details removed."
+      },
+      {
+        "minutes": 40,
+        "title": "Hands-on in pairs",
+        "activity": "Each pair drafts confirmations for two real order sheets, then swaps and checks each other's drafts against the sheets."
+      },
+      {
+        "minutes": 15,
+        "title": "Reminders",
+        "activity": "Set up scheduled reminders for next week's collections."
+      },
+      {
+        "minutes": 10,
+        "title": "Pick one thing",
+        "activity": "Everyone names one order email they will draft this way before next week, and what they will check."
+      }
+    ],
+    "exercise": {
+      "title": "Draft and check a cake order confirmation",
+      "scenario": "A customer has ordered a 10 inch chocolate birthday cake with a sugar unicorn for Saturday collection at 11am. They have paid the deposit and mentioned a guest with a nut allergy, which the head baker has replied to.",
+      "materials": [
+        "Two filled-in kitchen order sheets with customer names and numbers covered",
+        "The bakery's last three confirmation emails, with customer details removed",
+        "A laptop or tablet signed in to ChatGPT"
+      ],
+      "steps": [
+        "Open the confirmation GPT and paste in the order sheet details.",
+        "Read the draft against the order sheet line by line.",
+        "Fix anything wrong in the prompt, not just in the draft, and run it again.",
+        "Swap with your partner and check their draft using the check list.",
+        "Note one thing the GPT got wrong and how you caught it."
+      ],
+      "prompt_to_try": "You write order confirmations for a small bakery in a friendly, plain style. Using only the details below, write a confirmation email with: the collection date and time, what was ordered, the full price, the deposit paid and the balance due, and what we said about allergies. If a detail is missing, write [check] instead of guessing.\n\nOrder details:\n(paste the order sheet here)",
+      "what_good_looks_like": [
+        "Every detail matches the order sheet, with nothing added",
+        "The allergy wording matches what the head baker agreed, word for word",
+        "Missing details show [check] rather than a guess"
+      ],
+      "safety_checks": [
+        "Never paste card details or the customer's phone number into the tool",
+        "Check the date, flavour, allergies and amounts before sending",
+        "Allergy promises only ever come from the head baker"
+      ]
+    },
+    "take_home": [
+      "Draft every confirmation with the GPT and check it against the sheet",
+      "Look at tomorrow's reminders each morning",
+      "Bring one draft the GPT got wrong to next month's session"
+    ],
+    "workflow_id": "00000000-0000-4000-8000-000000000002",
+    "workflow_name": "Custom cake order intake",
+    "duration_minutes": 90,
+    "focus_steps": [
+      "send_confirmation",
+      "send_reminder",
+      "price_order"
+    ],
+    "generated_by": "sample"
+  }
+]

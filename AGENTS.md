@@ -1,0 +1,149 @@
+# AGENTS.md
+
+Guide for coding agents working in this repo. Read it before changing anything.
+
+## What this project is
+
+Modus turns how a small team actually works into three things: clean SOPs, an AI adoption map (for every step, hand it to AI, have AI help a person, or keep it human, with reasoning and sources), and updated roles so each person knows what changes for them. It also builds workshop kits and a dashboard. The framing is augmentation and skill-building: time given back, fewer errors, skills the team keeps. Never write code, prompts or copy about replacing staff or cutting hours.
+
+```
+capture (any modality) -> assemble sources -> extract -> clarify -> review diagram -> render SOP
+people (CV, description or form) -> redact -> profile -> assign people to steps
+graph + sources -> adoption_mapping -> Step.adoption -> core/adoption.py (map, matrix, rollout)
+graph + profiles -> core/roles.py (task lists) -> role_design (prose) -> one-pager
+graph -> workshop_kit -> kit
+```
+
+The **workflow graph** (`backend/app/models/graph.py`) is the source of truth. Extraction writes it, clarification and review patch it, assignment and adoption edits patch it, the diagram, the SOP, the adoption map, roles and the dashboard read it. It is stored as JSONB on the `workflows` table. It is domain-agnostic; the bundled sample is a fictional bakery.
+
+## Hard architectural rules
+
+If a change would break one of these, stop and surface the conflict.
+
+1. **Model calls live in skills.** Each `backend/app/skills/<name>/` package exposes a small typed public surface from `__init__.py`, normally one async function. API and core code import only that surface, never internals.
+2. **API and orchestration never call a model directly.** A new OpenAI or Gemini call in `api/` or `core/` is a bug.
+3. **The graph is the source of truth.** No parallel representation. New step metadata goes on `Step` or `Workflow` in `models/graph.py`.
+4. **Graph mutations go through the typed apply layer.** Clarification and review edits return a `ClarificationTurn`; `workflow_clarification/apply.py` applies it with field whitelists and step-existence checks. Delta updates go through `delta_extraction.apply_delta`, which enforces the declared scope. Who does a step goes through `core/graph_edits.apply_assignment`; adoption assessments go through `adoption_mapping.apply_adoption_map`, `apply_override` and `clear_adoption`. All of them check the step exists and return a new `Workflow`.
+5. **Structured output, not agents.** Extraction and rendering are plain `client.responses` calls; clarification is one structured-output call per turn. Do not add an agent framework.
+6. **The model split is intentional.** OpenAI for text, audio and vision (photos of forms, whiteboards and receipts); Gemini for video and scanned PDFs. Gemini's joint video and audio understanding is what makes screen capture work, and it reads a PDF upload directly, so the container needs no rasteriser. Images moved from Gemini to OpenAI vision in v2.
+7. **Structure and arithmetic in code, prose from models.** Which steps are assessed, evidence checks, the never-hand-to-AI rule for money, payment, food safety and legal steps, impact, quadrants, scores, the rollout, each person's task lists and hours, and the dashboard are all computed in `core/` or in a skill's pure post-processing. Models write rationale and prose. A model's output never moves a task between a person's lists.
+8. **Estimates are labelled.** Any hours figure is minutes per run times runs per week with its assumptions, and every surface that shows one says it is an estimate. Do not add a figure that is not.
+
+## Step kinds
+
+Every `Step` has `kind`: `procedure`, `exception`, `policy` or `handoff`. Only procedure steps form the numbered main flow.
+
+- The extractor classifies each step instead of dropping non-procedure content.
+- `_correct_terminals` only promotes procedure steps to terminal.
+- `sop_rendering/outline.py` numbers procedure steps and puts the other kinds in their own Exceptions, Policies and Handoffs sections before the model writes prose.
+- `diagram_review.to_mermaid` draws non-procedure steps in labelled subgraphs and never gives them implicit edges.
+
+Keep all four in step when you touch one.
+
+## Layout
+
+```
+backend/app/
+  api/          FastAPI routes. Thin, orchestration only. demo.py serves the sample (one workflow
+                at /demo/sample, the whole bakery at /demo/org). people.py and org.py are new in v2.
+  core/         assembly, auth stub, authz, background tasks, SOP cache, PDF, and in v2: redaction,
+                graph_edits (assignees), adoption (org map and rollout), roles (task lists),
+                dashboard, bundle (the OrgBundle both modes serve), exports (Markdown).
+  db/           async SQLAlchemy session and CRUD. Alembic migrations.
+  demo/         the synthetic sample: walkthrough, golden graph, hand-written SOP, and org/ with the
+                whole sample bakery (generated by backend/scripts/sample_org/build.py).
+  models/       graph.py (Pydantic graph), people.py (profiles), org.py (map, roles, kits,
+                dashboard) and db.py (tables).
+  services/     model client singletons.
+  skills/       model capabilities. Each has a SKILL.md explaining why, not what.
+  config.py     Pydantic settings, env-driven.
+  main.py       app, CORS, routers, /health.
+
+backend/tests/
+  eval/         extraction eval harness (fixtures, scorers, report, runner).
+  fixtures/     synthetic eval fixtures with golden graphs. Read fixtures/README.md.
+
+frontend/src/
+  pages/        Dashboard, People, Adoption, Roles, Workshop, OrgWorkflow, plus the capture flow
+                (Library, Sample, Capture, Processing, Clarify, Sop). App.tsx owns view state and
+                the sample or live data mode; no router (the hash mirrors the nav view).
+  components/   Sidebar, Logo, ui.tsx (badges, avatars, stats), capture inputs, diagram, SOP view.
+  styles/       tokens.css (type, colour, light and dark), app.css (layout and components).
+  api/          client.ts for capture and workflows, org.ts for the OrgBundle and live actions.
+```
+
+## Per-skill docs
+
+Read the SKILL.md before editing a skill.
+
+- [`workflow_extraction`](backend/app/skills/workflow_extraction/SKILL.md)
+- [`workflow_clarification`](backend/app/skills/workflow_clarification/SKILL.md)
+- [`delta_extraction`](backend/app/skills/delta_extraction/SKILL.md)
+- [`diagram_review`](backend/app/skills/diagram_review/SKILL.md)
+- [`sop_rendering`](backend/app/skills/sop_rendering/SKILL.md)
+- [`source_ingestion`](backend/app/skills/source_ingestion/SKILL.md)
+- [`voice_transcription`](backend/app/skills/voice_transcription/SKILL.md)
+- [`screen_analysis`](backend/app/skills/screen_analysis/SKILL.md)
+- [`embedding`](backend/app/skills/embedding/SKILL.md)
+- [`profile_extraction`](backend/app/skills/profile_extraction/SKILL.md)
+- [`adoption_mapping`](backend/app/skills/adoption_mapping/SKILL.md)
+- [`role_design`](backend/app/skills/role_design/SKILL.md)
+- [`workshop_kit`](backend/app/skills/workshop_kit/SKILL.md)
+
+## Capture invariant
+
+A workflow has many sources. Each source has one modality, one raw artefact and one assembled text. The workflow's transcript is the ordered concatenation of its ready sources, cached on the row and regenerated whenever a source changes. A future connector is another source type behind the same interface, not a special case on the workflow row.
+
+## Flow and status
+
+- `POST /workflows` creates the row; sources are added under `/workflows/{id}/sources`. File sources are ingested in a background task.
+- `POST /workflows/{id}/extract` runs extraction. It is idempotent once a graph exists, and on failure it restores the previous status and saves nothing.
+- `POST /workflows/{id}/delta-extract` applies a scoped update to an existing graph.
+- Clarification runs until the model finalises or `MAX_CLARIFICATION_QUESTIONS` (25) is reached.
+- `GET /workflows/{id}/sop` renders through `core/sop_cache.py`, which re-renders only when the graph (minus gaps) or `RENDERER_VERSION` changes.
+- `GET /demo/sample` serves the first sample workflow, and `GET /demo/org` the whole sample bakery as an `OrgBundle`, with no key and no database.
+- People: `GET/POST /people`, `POST /people/import` (CV or description, consent required, redaction on by default), `PUT/DELETE /people/{id}`, `PUT /workflows/{id}/steps/{step_id}/assignees`.
+- Adoption: `POST /workflows/{id}/adoption`, `PUT/DELETE /workflows/{id}/steps/{step_id}/adoption` (a person's override), `GET /org/adoption/export.md`.
+- Roles: `POST /roles/{member_id}` (skipped when the inputs hash is unchanged), `GET /roles/{member_id}/export.md|pdf`.
+- Workshop kits: `POST /workflows/{id}/workshop-kit`, `GET /workflows/{id}/workshop-kit/export.md|pdf`.
+- `GET /org/overview` returns the live `OrgBundle`, the same shape as `/demo/org`.
+
+## Local dev
+
+```bash
+cp backend/.env.example backend/.env.local   # add OPENAI_API_KEY to run the live pipeline
+docker compose up --build
+docker compose exec backend alembic upgrade head
+cd backend && python -m pytest tests/        # offline, no key needed
+```
+
+## Conventions
+
+- Python 3.11 or later, async everywhere, no sync DB calls.
+- Pydantic v2 for graph types, SQLAlchemy 2.0 declarative for tables.
+- React, TypeScript, Vite; plain CSS with design tokens in `styles/tokens.css`, mirrored in `tailwind.config.js`; React Query for the org bundle, no other state library.
+- UI copy is sentence case (headings, navigation, buttons, labels), British spelling, no em dashes. The design system (Geist type, ink and grey neutrals, white cards with a hairline ring, blue and amber reserved for the adoption categories) is described in `docs/brand/README.md`. The logo mark lives only in `components/Logo.tsx`.
+- Artefacts write to `./artifacts/workflows/{id}/` on the local filesystem.
+- IDs are UUIDs minted server-side.
+
+## Gotchas
+
+- **The clarification page rebuilds visible history from React state.** A refresh mid-flow drops the visible chat; the server keeps it.
+- **The `Workflow` model is the extraction schema** via `responses.parse(text_format=Workflow)`. Adding a required field changes the contract; update the prompt with it.
+- **Screen recordings cap at 15 minutes, 5 fps, VP9**, set in `ScreenRecorder.tsx`.
+- **The eval fixtures are synthetic.** A passing eval on them is a smoke test, not evidence of extraction quality.
+- **The extractor shares the `Workflow` schema,** so it can see `assignees` and `adoption`. The prompt tells it to leave them empty and `_strip_later_stage_fields` clears them after parsing.
+- **The SOP cache key ignores `assignees` and `adoption`,** so assigning people or assessing a workflow never forces a re-render.
+- **The sample bakery is generated.** Edit `backend/scripts/sample_org/` and rerun it from `backend/`; `tests/test_demo_org.py` fails if the JSON drifts from what the code computes.
+- **Profiles have no contact fields on purpose.** Do not add any. CVs are parsed in a temporary directory and not kept.
+
+## What not to do
+
+- Don't widen a skill's public surface without a reason written in its SKILL.md.
+- Don't write to `workflow.graph` from API code during clarification or review. Use the apply layer.
+- Don't add LangChain, CrewAI or another agent framework.
+- Don't add retries to background tasks without idempotency in the skill.
+- Don't tune scorers or thresholds to make the extractor look better. The eval is the ruler.
+- Don't add fixtures that invent ground truth and present them as quality evidence.
+- Don't let a model decide structure the code can decide: task lists, rollout phases, numbering.
+- Don't present sample data as model output, or an estimate as a measurement.

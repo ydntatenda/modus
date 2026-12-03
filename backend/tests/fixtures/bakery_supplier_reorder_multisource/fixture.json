@@ -1,0 +1,160 @@
+{
+  "id": "bakery_supplier_reorder_multisource",
+  "description": "Synthetic demo fixture, not real ground truth. Multi-source variant: the head baker's walkthrough plus the owner's written house rules. The two overlap on budget approval, invoice matching, credits and payment. A faithful extraction reconciles them into one richer invoice-matching path that carries the 2% or £5 query tolerance from the rules; a concatenating extractor appends the rules as extra steps and pushes the count above the band. The tolerance gap is resolved by the rules, so it is not expected here.",
+  "workflow_name": "Weekly supplier reorder and invoice check",
+  "unit": "Kitchen and purchasing",
+  "sources": [
+    {
+      "label": "head baker walkthrough",
+      "modality": "voice",
+      "contributor_role": "operator",
+      "transcript_path": "sources/head_baker_walkthrough.txt"
+    },
+    {
+      "label": "owner house rules",
+      "modality": "document",
+      "contributor_role": "approver",
+      "transcript_path": "sources/owner_house_rules.txt"
+    }
+  ],
+  "scoring": {
+    "step_count_band": [
+      9,
+      16
+    ],
+    "gap_recall_threshold": 0.8,
+    "terminal_threshold": 0.8,
+    "decision_rule_threshold": 0.8,
+    "expected_steps": [
+      {
+        "concept": "count_stock",
+        "keywords": [
+          "par sheet",
+          "count"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "calculate_order_quantities",
+        "keywords": [
+          "pack size"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "check_weekly_budget",
+        "keywords": [
+          "budget",
+          "total"
+        ],
+        "has_decision_rules": true,
+        "expected_min_branches": 2,
+        "terminal": false
+      },
+      {
+        "concept": "get_owner_approval",
+        "keywords": [
+          "message",
+          "owner"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "place_order_on_portal",
+        "keywords": [
+          "supplier portal",
+          "cutoff"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "check_delivery",
+        "keywords": [
+          "delivery note",
+          "use-by"
+        ],
+        "has_decision_rules": true,
+        "expected_min_branches": 1,
+        "terminal": false
+      },
+      {
+        "concept": "match_invoice",
+        "keywords": [
+          "match",
+          "invoice",
+          "price list"
+        ],
+        "has_decision_rules": true,
+        "expected_min_branches": 2,
+        "terminal": false
+      },
+      {
+        "concept": "enter_invoice_approved_for_payment",
+        "keywords": [
+          "accounting software",
+          "approved for payment"
+        ],
+        "terminal": true
+      },
+      {
+        "concept": "raise_credit_request",
+        "keywords": [
+          "credit note"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "query_price_difference",
+        "keywords": [
+          "query",
+          "on hold"
+        ],
+        "terminal": false
+      },
+      {
+        "concept": "bookkeeper_payment_run",
+        "keywords": [
+          "bookkeeper",
+          "Friday"
+        ],
+        "terminal": false
+      }
+    ],
+    "expected_gaps": [
+      {
+        "concept": "portal_down_or_missed_cutoff",
+        "keywords": [
+          "portal",
+          "cutoff",
+          "down"
+        ],
+        "severity": "important"
+      },
+      {
+        "concept": "holiday_cover",
+        "keywords": [
+          "holiday",
+          "cover"
+        ],
+        "severity": "important"
+      },
+      {
+        "concept": "credit_note_chase_window",
+        "keywords": [
+          "credit note",
+          "chas",
+          "wait"
+        ],
+        "severity": "minor"
+      },
+      {
+        "concept": "seasonal_budget_undefined",
+        "keywords": [
+          "Christmas",
+          "budget"
+        ],
+        "severity": "minor"
+      }
+    ]
+  }
+}
